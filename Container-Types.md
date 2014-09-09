@@ -1,0 +1,116 @@
+#### What are containers?
+JContainers has several types of containers: `JValue`, `JArray`, `JMap`, `JFormMap`, `JDB`, and `JFormDB`.  Each container can store values, which are floats, integers, strings, forms, or another container. 
+
+#### Container instantiation
+
+To use any container object, you must first create (instantiate) it with the `object` function or retrieve it from somewhere:
+
+```lua
+int array = JArray.object()
+int anotherArray = JDB.solveObj(".myArray")
+int map = JMap.object()
+```
+Any function that returns an 'object' actually returns its **identifier**. An identifier is a unique number that ranges from 1 to 2^32. Each container is distinguished by this identifier.  It's almost the only way to interact with a container.
+
+Once created, you may put data in the array:
+```lua
+JArray.addStr(array, "it’s me")
+JArray.addForm(array, GetTargetActor())
+```
+And read the array's contents:        
+```lua
+string text = JArray.getStr(array, 0)
+form actor = JArray.getForm(array, 1)
+```
+
+#### JArray
+
+Ordered collection (array) of values. It is dynamically resizeable, and can store any number of values of any combination of types (default Papyrus Arrays are limited at 128 items).
+
+#### JMap and JFormMap
+
+Both are **associative** containers (sets of unique keys and values where each key associated with one **value**). Each key must be unique within a given container. In a JMap, a key is a string, while a JFormMap key is a form (a form is any actor, item, quest, spell - almost everything in Skyrim).
+```lua
+int map = JMap.object()
+JMap.setForm(map, "me", GetTargetActor())
+form actor = JMap.getForm(map, "me")
+```
+
+#### JValue
+
+Nothing more that just an interface that shows what functionality JArray, JMap and JFormMap share. So each of them can be emptied, serialized and deserialized to/from JSON and more.
+
+```lua
+int array = JArray.object()
+int map = JMap.object()
+-- equivalent ways to do same things.
+-- all count functions return zero as new containers are empty
+JValue.count(array) == JArray.count(array) == JValue.count(map)
+-- write container content into file:
+JValue.writeToFile(map, "map.txt")
+JValue.writeToFile(array, "array.txt")
+```
+
+#### JDB
+
+Take it as a global entry point or database - you put information in it under a string key "yourKey", and then you can access to it from any script in the game. There is only one JDB in game, so each time you access it you access that one, single JDB. It is an **associative** container like JMap (it is, in fact, JMap internally), but the script interface is slightly different.
+
+Typical JDB usage would involve:
+
+1. Setup (during mod installation) where you specify `root key` name. In example below root key is `frostfall`.
+
+ > **Important**
+ > Choose root name carefully to avoid clashes with rest of JDB root keys and with JFormDB storage names.
+
+2. Access data:
+
+    ```lua
+    -- 1. Setup procedure
+    int frosfallData = JValue.readFromFile("frostfall_config.json")
+    JDB.setObj("frostfall", frosfallData)
+
+    -- 2. read/write data later in another script:
+    int lighttignMode = JDB.solveInt(".frostfall.campfileLightingMode")
+    JDB.solveIntSetter(".frostfall.campfileLightingMode", 1)
+    ```
+
+
+
+#### JFormDB
+
+Provides a convenient way to associate values with a form. You may find it looking like a mix of JMap and JDB - like JDB, there is only one JFormDB in game, and it's associative container, like JMap. Also it supports path resolving.
+To store or retrieve value form-key and string path must be passed:
+
+```lua
+-- store...
+form me
+JFormDB.setFlt(me, ".yourModFormStorage.valueKey", 10)
+JFormDB.setStr(me, ".yourModFormStorage.anotherValueKey", "name")
+-- and retrieve values
+float value = JFormDB.getFlt(me, ".yourModFormStorage.valueKey")
+```
+
+String path must always consist of two parts: `formStorageName` and `valueKey`
+
+`valueKey` is a key used to retrieve value or create {valueKey, value} association for a form.
+
+`formStorageName` is a JFormMap containing {formKey, {valueKey, value}} associations.
+It was added to avoid possible collisions: one mod may occasionally override value written by another mod if I'd allowed simple paths without storage name part. The fact that it is a separate storage makes it possible to access that storage, delete it without any risk to delete another mod data:
+
+```lua
+-- Will destroy everything "yourModFormStorage" contains
+JDB.setObj("formStorageName", 0)
+```
+
+How any `set*` function works internally:
+Once a value gets assigned via `JFormDB.set*(formKey, ".formStorageName.valueKey", value)`, JFormDB looks for `formStorageName` in the JDB (or creates it if it isn't found) and then looks for the JMap entry associated with the form key (or it creates an entry if none is found) and then creates a {valueKey, value} pair.
+
+Slightly more advanced usage:
+
+```lua
+-- Will destroy everything associated with 'me' form in "yourModFormStorage" storage
+JFormDB.setEntry("yourModFormStorage", me, 0)
+ 
+-- Custom entry type
+JFormDB.setEntry("yourModFormStorage", me, JArray.object())
+```
