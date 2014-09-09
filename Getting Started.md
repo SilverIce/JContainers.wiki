@@ -49,9 +49,9 @@ Each line above:
 ##### JFormDB Quick Start
 `JFormDB` is a global version of `JFormMap` that can be accessed in any script without reading from file again.
 ```lua
-JDB.readFromFile("Data/JFormDB.json")
-JFormDB.setInt(Game.GetForm(0x000F8117), ".JFormDB.level", 47)
-JDB.writeToFile("Data/JFormDB.json")
+JDB.readFromFile("Data/JFormDBTest.json")
+JFormDB.setInt(Game.GetForm(0x000F8117), ".JFormDBTest.level", 47)
+JDB.writeToFile("Data/JFormDBTest.json")
 ```
 
 For more information on `JMap`, `JFormMap`, `JDB`, `JFormDB`, and other containers, see [[Container Types]].
