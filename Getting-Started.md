@@ -1,7 +1,7 @@
 #### JContainers Set-up
 
 1. Install [SKSE](http://skse.silverlock.org/)
-1. Install JContainers [from the Nexus](http://www.nexusmods.com/skyrim/mods/49743/?).  JContainers is only a modding resource, so there is no .esp included.
+1. Install [JContainers](http://github.com/SilverIce/JContainers/releases/latest). JContainers is only a modding resource, so there is no .esp included.
 1. Now go into your Papyrus script where you'd like to store some information and try one of these examples:
 
 ##### JMap Quick Start
