@@ -1,1 +1,3 @@
-it's a per page sidebar or not?
+- [[Home]]
+- [[Getting Started]]
+- [[Container Types]]
