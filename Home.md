@@ -1,12 +1,12 @@
 ## The problem and short overview
 
-Papyrus is overly simplified language. In _most_ cases it's normal. But, when yours screen size is not enough to view all properties of a script or a function contains just 80 calls to another function - i hope you feel that something wrong and then JContainers is what you need.
+Papyrus is an overly simplified language. In _most_ cases Papyrus is sufficient for a modder's needs. But, when you might realize Papyrus is not powerful enough for your needs when a single Papyrus script's property declaration don't even fit on your screen, or when a single Papyrus function makes 80 calls into another function.  JContainers is what you need.
 
-JContainers (JSON Containers or just JC) intended to store data in a structured, convenient way. For that purpose JC implements basic data structures - array and associative container (dictionary).
+JContainers (JSON Containers or just JC) is intended to store data in a structured, convenient way. For that purpose JC implements basic data structures: arrays and associative containers (dictionaries).
 
 JContainers features:
 
-- Data structures itself
-- Import, export data from, to JSON files
+- Data structures
+- Import and export data to and from JSON files
 - Path resolving - simplifies access to nested data
-- Lua (in progress) - main purpose is minify amount of sometimes cumbersome Papyrus code needed to handle data by moving it into Lua scripts
+- Lua (in progress) - The main purpose is to minimize the amount of cumbersome Papyrus code needed to handle data by moving it into Lua scripts
