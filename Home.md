@@ -1,8 +1,8 @@
 ## The problem and short overview
 
-Papyrus is overly simplified language. In _most_ cases it's normal. But, when yours screen size is not enough to view all properties of the script or the function contains just 80 calls to the same function - i hope you feel that something wrong and then JContainers is what you need.
+Papyrus is overly simplified language. In _most_ cases it's normal. But, when yours screen size is not enough to view all properties of a script or a function contains just 80 calls to another function - i hope you feel that something wrong and then JContainers is what you need.
 
-JContainers (JSON Containers or just JC) intended to store the data in a structured, convenient way. For that purpose JC implements basic data structures - array and associative container (dictionary).
+JContainers (JSON Containers or just JC) intended to store data in a structured, convenient way. For that purpose JC implements basic data structures - array and associative container (dictionary).
 
 JContainers features:
 
