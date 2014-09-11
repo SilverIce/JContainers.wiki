@@ -17,7 +17,7 @@ When the reference counter reaches zero, the object is temporarily owned for rou
 Newly created objects (objects created with `object`, `objectWith*`, `all/Keys/Values` or `readFromFile`) also have that _last chance to survive_.
 
  > **Important**
- > The caller of `JValue.retain` is responsible for releasing object. Not released object will remain in save file forever.
+ > The caller of `JValue.retain` is responsible for releasing that object later. An object that is not released will remain in the game's save file forever.
 
 Illustration of reference counting:
 ![Illustration](https://camo.githubusercontent.com/bb8bc23e85d9308339679f27eab42de28acc192d/68747470733a2f2f6c68342e676f6f676c6575736572636f6e74656e742e636f6d2f2d3151374b2d3376543645382f55314b6b4b585641654f492f41414141414141414143452f4f6965662d3439474b59732f73302f6a636f6e7461696e657273253235323532302d25323532353230726561646d65253235323532302d2532353235323074656d702e706e67)
