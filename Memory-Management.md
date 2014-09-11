@@ -1,0 +1,72 @@
+##### Overview
+Each time a script creates a new string or Papyrus array, Skyrim allocates memory and automatically frees it when nothing is using that string or array anymore.  In JContainers, internally all containers are C++ objects, so Skyrim knows nothing about them and can not manage their lifetime and memory.  You'll have to do a bit of work to properly manage the objects you store with JContainers so that you don't fill up memory with a bunch of unused objects.
+
+The lifetime management model in JContainers is based on object ownership. Any container object may have one or more owners. As long as an object has at least one owner, it continues to exist. If an object has no owners it gets destroyed.
+
+Objects' lifetimes are managed by calling `retain` and `release`:
+
+ ```lua
+int function retain(int object, string tag="")
+int function release(int object)
+function releaseObjectsWithTag(string tag)
+ ```
+
+##### Reference Counting
+JContainers uses simple owner counting (reference counting). Each object has a counter.  When an object gets inserted into another container or `JValue.retain` is called on that object, the object's counter increases by 1. When the object gets removed from a container or released via `JValue.release`, the reference counter decreases by 1.
+When the reference counter reaches zero, the object is temporarily owned for roughly 10 seconds. During this period of time the object have a _last chance to survive_ and gets destroyed if nobody owns it.
+Newly created objects (objects created with `object`, `objectWith*`, `all/Keys/Values` or `readFromFile`) also have that _last chance to survive_.
+
+ > **Important**
+ > The caller of `JValue.retain` is responsible for releasing object. Not released object will remain in save file forever.
+
+Illustration of reference counting:
+![Illustration](https://camo.githubusercontent.com/bb8bc23e85d9308339679f27eab42de28acc192d/68747470733a2f2f6c68342e676f6f676c6575736572636f6e74656e742e636f6d2f2d3151374b2d3376543645382f55314b6b4b585641654f492f41414141414141414143452f4f6965662d3439474b59732f73302f6a636f6e7461696e657273253235323532302d25323532353230726561646d65253235323532302d2532353235323074656d702e706e67)
+
+##### Tags
+In the above `retain` and  `releaseObjectsWithTag` functions, you'll notice a string parameter called the "tag."  A tag is a unique string that identifies objects.  You could use your mod's name as a tag.  Passing in `None` as a tag does nothing.  Tags are useful to help prevent forgetting to release an object.  Or, Papyrus may throw an error in between calls to `retain` and `release` for a given object, thus preventing that object from ever being released.  By tagging an object, it's extremely easy to release it at any time by releasing all objects with that tag by calling `JValue.releaseObjectsWithTag`.
+ > **Important**
+ > `JValue.releaseObjectsWithTag` complements all `retain` calls with `release` that were ever made to all objects with that tag.
+
+##### releaseAndRetain
+As a convenience, JContainers also includes:
+ ```lua
+int function releaseAndRetain(int previousObject, int newObject, string tag=None)
+ ```
+This will release `previousObject`, and then retain, tag, and return `newObject`. 
+
+Example:
+ ```lua
+ -- create and retain an object
+ self.followers = JArray.object()
+ -- release object
+ self.followers = 0
+ -- or replace with another
+ self.followers = JArray.object()
+
+ int property followers hidden
+    int function get()
+        return _followers
+    endFunction
+    function set(int value)
+        _followers = JValue.releaseAndRetain(_followers, value, "uniqueTag")
+    endFunction
+ endProperty
+    
+ int _followers = 0
+ ```
+
+#####Pools
+
+ ```lua
+ int function addToPool(int object, string poolName) global native
+ function cleanPool(string poolName) global native
+ ```
+
+A pool owns any number of objects to prevent their destruction for a short period of time.  Pools are handy for temporary objects when you need them to live for more than 10 seconds.  The `poolName` parameter is a unique string that identifies that pool.  You might use your mod's name.  The function `addToPool` adds an object and `cleanPool` clears the pool, releasing and destroying the objects that were in it.  
+
+Example:
+ ```lua
+ int tempMap = JValue.addToPool(JMap.object(), "uniquePoolName")
+ -- anywhere later:
+ JValue.cleanPool("uniquePoolName")
+ ```
