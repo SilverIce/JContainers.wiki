@@ -23,14 +23,14 @@ Illustration of reference counting:
 ![Illustration](https://camo.githubusercontent.com/bb8bc23e85d9308339679f27eab42de28acc192d/68747470733a2f2f6c68342e676f6f676c6575736572636f6e74656e742e636f6d2f2d3151374b2d3376543645382f55314b6b4b585641654f492f41414141414141414143452f4f6965662d3439474b59732f73302f6a636f6e7461696e657273253235323532302d25323532353230726561646d65253235323532302d2532353235323074656d702e706e67)
 
 ##### Tags
-In the above `retain` and  `releaseObjectsWithTag` functions, you'll notice a string parameter called the "tag."  A tag is a unique string that identifies objects.  You could use your mod's name as a tag.  Passing in `None` as a tag does nothing.  Tags are useful to help prevent forgetting to release an object.  Or, Papyrus may throw an error in between calls to `retain` and `release` for a given object, thus preventing that object from ever being released.  By tagging an object, it's extremely easy to release it at any time by releasing all objects with that tag by calling `JValue.releaseObjectsWithTag`.
+In the above `retain` and `releaseObjectsWithTag` functions, you'll notice a string parameter called the "tag".  A tag is a unique string that identifies objects.  You could use your mod's name as a tag.  Passing in `""` as a tag removes the tag from an object. Tags are useful to help prevent forgetting to release an object.  Or, Papyrus may throw an error in between calls to `retain` and `release` for a given object, thus preventing that object from ever being released.  By tagging an object, it's extremely easy to release it at any time by releasing all objects with that tag by calling `JValue.releaseObjectsWithTag`.
  > **Important**
  > `JValue.releaseObjectsWithTag` complements all `retain` calls with `release` that were ever made to all objects with that tag.
 
 ##### releaseAndRetain
 As a convenience, JContainers also includes:
  ```lua
-int function releaseAndRetain(int previousObject, int newObject, string tag=None)
+int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```
 This will release `previousObject`, and then retain, tag, and return `newObject`. 
 
