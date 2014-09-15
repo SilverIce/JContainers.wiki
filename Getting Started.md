@@ -19,7 +19,7 @@ Each line above:
 1. Get a `Form` object that you want to store.
 1. Store that `Form` into `playerData` with the key "actor".
 1. Store an integer into `playerData` with the key "level".
-1. Write out your `JMap` to file so that it can be accessed the next time the game starts.
+1. Write out your `JMap` to file in .../my games\skyrim\JCUser\ so that it can be accessed the next time the game starts.
 
 ##### JFormMap Quick Start
 `JFormMap` is the same as `JMap`, but the keys are `Form` objects rather than strings.
