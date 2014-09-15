@@ -11,7 +11,7 @@ int playerData = JMap.object()
 Form myForm = Game.GetForm(0x000F8117)
 JMap.setForm(playerData, "actor", myForm) 
 JMap.setInt(playerData, "level", 47)
-JValue.writeToFile(playerData, "Data/testMap.json")
+JValue.writeToFile(playerData, JContainers.userDirectory() + "testMap.json")
 ```
 Each line above:
 
@@ -26,7 +26,7 @@ Each line above:
 ```lua
 int playerData = JFormMap.object()
 JFormMap.setInt(playerData, Game.GetForm(0x000F8117), 47)
-JValue.writeToFile(playerData, "Data/testFormMap.json")
+JValue.writeToFile(playerData, JContainers.userDirectory() + "testFormMap.json")
 ```
 
 ##### JDB Quick Start
@@ -36,7 +36,7 @@ JDB.readFromFile("Data/JDBTest.json")
 Form myForm = Game.GetForm(0x000F8117)
 JDB.solveFormSetter(".JDBTest.actor", myForm, true)
 JDB.solveIntSetter(".JDBTest.level", 47, true)
-JDB.writeToFile("Data/JDBTest.json")
+JDB.writeToFile(JContainers.userDirectory() + "JDBTest.json")
 ```
 Each line above:
 
@@ -51,7 +51,7 @@ Each line above:
 ```lua
 JDB.readFromFile("Data/JFormDBTest.json")
 JFormDB.setInt(Game.GetForm(0x000F8117), ".JFormDBTest.level", 47)
-JDB.writeToFile("Data/JFormDBTest.json")
+JDB.writeToFile(JContainers.userDirectory() + "JFormDBTest.json")
 ```
 
 For more information on `JMap`, `JFormMap`, `JDB`, `JFormDB`, and other containers, see [[Container Types]].
