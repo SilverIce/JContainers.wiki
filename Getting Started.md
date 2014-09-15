@@ -32,7 +32,6 @@ JValue.writeToFile(playerData, JContainers.userDirectory() + "testFormMap.json")
 ##### JDB Quick Start
 `JDB` is a global version of `JMap`.  There is only one `JDB`, so you can access the same values from anywhere in any script.
 ```lua
-JDB.readFromFile("Data/JDBTest.json")
 Form myForm = Game.GetForm(0x000F8117)
 JDB.solveFormSetter(".JDBTest.actor", myForm, true)
 JDB.solveIntSetter(".JDBTest.level", 47, true)
@@ -40,7 +39,6 @@ JDB.writeToFile(JContainers.userDirectory() + "JDBTest.json")
 ```
 Each line above:
 
-1. In this example, we start by reading data from file.  If that file doesn't exist, that's fine.  Nothing will happen on this line, but we'll create the file later.  If the file does exist, then we'll start off with the data that was written out last time.
 1. Get a `Form` you want to store
 1. Store that `Form` into `JDB`
 1. Store an integer into `JDB`.  The last parameter, which is set `true` here, is necessary when you're adding new values.  It tells `JDB` to create the path `".JDBTest.level"` if it doesn't already exist.
@@ -49,7 +47,6 @@ Each line above:
 ##### JFormDB Quick Start
 `JFormDB` is a global version of `JFormMap` that can be accessed in any script without reading from file again.
 ```lua
-JDB.readFromFile("Data/JFormDBTest.json")
 JFormDB.setInt(Game.GetForm(0x000F8117), ".JFormDBTest.level", 47)
 JDB.writeToFile(JContainers.userDirectory() + "JFormDBTest.json")
 ```
