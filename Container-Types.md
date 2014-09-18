@@ -10,7 +10,7 @@ int array = JArray.object()
 int anotherArray = JDB.solveObj(".myArray")
 int map = JMap.object()
 ```
-Any function that returns an 'object' actually returns its **identifier**. An identifier is a unique number that ranges from 1 to 2^32. Each container is distinguished by this identifier.  It's almost the only way to interact with a container.
+Any function that returns an 'object' actually returns its **identifier**. An identifier is a unique number that ranges from 1 to 2^31. Each container is distinguished by this identifier.  It's almost the only way to interact with a container.
 
 Once created, you may put data in the array:
 ```lua
