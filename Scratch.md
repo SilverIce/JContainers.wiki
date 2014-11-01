@@ -3,7 +3,6 @@
 Let's change player's race via _racemenu_ command, but before doing this, we'll backup our skills by into a file:
 
 ```lua
-
 function backupSkills(objectreference plr)
 	-- read a file containing Skyrim's skills
 	int skillList = JValue.readFromFile("Data/SkillList.json")
@@ -19,25 +18,6 @@ function backupSkills(objectreference plr)
 
 	-- create the backup file in _My Games/SKyrim/JCUser/Utilities/skillbackup.json_
 	JValue.writeToFile(backup, JContainers.userDirectory() + "Utilities/skillbackup.json")
-endfunction
-```
-
-Now we can restore our skills during the current gaming session, or from any save:
-
-```lua
-function restoreSkills(objectreference plr)
-	-- read the backup file in _My Games/SKyrim/JCUser/Utilities/skillbackup.json_
-	int backup = JValue.readFromFile(JContainers.userDirectory() + "Utilities/skillbackup.json")
-
-	-- retrieve first JMap's key
-	string skill = JMap.nextKey(backup)
-	while skill
-		-- retrieve skill value
-		int value = JMap.getInt(backup, skill)
-		plt.setAV(skill, value)
-		-- retrieve next JMap's key
-		skill = JMap.nextKey(backup, skill)
-	endwhile
 endfunction
 ```
 
@@ -58,4 +38,22 @@ _My Games/SKyrim/JCUser/Utilities/skillbackup.json_ content:
 	  "sneak": 25,
 	  "illusion" : 30
   }
+```
+
+Now we can restore our skills during the current gaming session, or from any save:
+```lua
+function restoreSkills(objectreference plr)
+	-- read the backup file in _My Games/SKyrim/JCUser/Utilities/skillbackup.json_
+	int backup = JValue.readFromFile(JContainers.userDirectory() + "Utilities/skillbackup.json")
+
+	-- retrieve first JMap's key
+	string skill = JMap.nextKey(backup)
+	while skill
+		-- retrieve skill value
+		int value = JMap.getInt(backup, skill)
+		plt.setAV(skill, value)
+		-- retrieve next JMap's key
+		skill = JMap.nextKey(backup, skill)
+	endwhile
+endfunction
 ```
