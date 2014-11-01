@@ -6,13 +6,15 @@ Let's change player's race via _racemenu_ command, but before doing this, we'll 
 function backupSkills(objectreference plr)
 	-- read a file containing Skyrim's skills
 	int skillList = JValue.readFromFile("Data/SkillList.json")
-	-- create 
+	-- create JMap container object
 	int backup = JMap.object()
+	-- cycle through skillList's elements (strings)
 	int i = JValue.count(skillList)
 	while i > 0
 		i -= 1
 		string skill = JArray.getStr(skillList, i)
 		int value = plr.getAV(skill)
+		-- fill backup with {skill: value} associations
 		JMap.setInt(backup, skill, value)
 	endwhile
 
@@ -31,12 +33,12 @@ _Data/SkillList.json_ file content:
   ]
 ```
 
-_My Games/SKyrim/JCUser/Utilities/skillbackup.json_ content:
+resulting _My Games/SKyrim/JCUser/Utilities/skillbackup.json_ content:
 ```json
   {
 	  "archery" : 30,
 	  "sneak": 25,
-	  "illusion" : 30
+	  "illusion": 30
   }
 ```
 
