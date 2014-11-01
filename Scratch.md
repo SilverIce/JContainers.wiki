@@ -1,6 +1,6 @@
 **Backup skills**
 
-Let's change player's race via _racemenu_ command, but before doing this, we'll backup our skills by into file:
+Let's change player's race via _racemenu_ command, but before doing this, we'll backup our skills by into a file:
 
 ```lua
 
