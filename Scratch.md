@@ -20,7 +20,11 @@ function backupSkills(objectreference plr)
 	-- create the backup file in _My Games/SKyrim/JCUser/Utilities/skillbackup.json_
 	JValue.writeToFile(backup, JContainers.userDirectory() + "Utilities/skillbackup.json")
 endfunction
+```
 
+Now we can restore our skills during the current gaming session, or from any save:
+
+```lua
 function restoreSkills(objectreference plr)
 	-- read the backup file in _My Games/SKyrim/JCUser/Utilities/skillbackup.json_
 	int backup = JValue.readFromFile(JContainers.userDirectory() + "Utilities/skillbackup.json")
