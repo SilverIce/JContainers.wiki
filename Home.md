@@ -20,3 +20,5 @@ JC was created to solve the following CK problems:
 - No way to build hierarchic data structures (combine data structures)
 - CK does not provide a way to store a custom data. This issue often turns into huge script files filled with lot of hardcode. JC offers JSON files what you can read data from.
 
+## Further reading
+
