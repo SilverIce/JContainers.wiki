@@ -2,10 +2,14 @@
 
 JContainers (JSON Containers or just JC) is data structures framework for Skyrim, an SKSE plugin. JContainers features:
 
-- Data structures
-- Import and export data to and from JSON files
-- Path resolving - simplifies access to nested data
+- Array containers: don't have to care whether you allocated enough big array or not. Just fill it with data (number, text, form or another container), merge arrays together, resize, seek
+- Associative containers (maps) - 
+- Any nested combinations of containers (graphs) are possible - array may contain arrays, maps. Map can contain arrays, maps and etc
+- Path resolving - access nested containers easy. ".stats.health"
+- Export or import a container into or from a JSON file. Will export all sub-containers the container references.
+- Flexible - use only what you need. 
 - Lua (in progress) - The main purpose is to minimize the amount of cumbersome Papyrus code needed to handle data by moving it into Lua scripts
+- Threadsafe - means you can modify/read a container from a different scripts (threads) and the container will still be in a consistent state. Local locking - process of modifying/reading a container in one thread does not blocks another thread in process of modifying another container.
 
 ## The problem
 
