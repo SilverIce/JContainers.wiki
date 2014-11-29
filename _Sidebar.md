@@ -6,4 +6,4 @@
   * [[Memory Management]]
 
 **Examples**
-  * [[Tutorial]]
+  * [[Examples]]
