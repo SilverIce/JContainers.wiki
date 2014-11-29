@@ -62,7 +62,7 @@ Example:
  function cleanPool(string poolName) global native
  ```
 
-A pool owns any number of objects to prevent their destruction for a short period of time.  Pools are handy for temporary objects when you need them to live for more than 10 seconds.  The `poolName` parameter is a unique string that identifies that pool.  You might use your mod's name.  The function `addToPool` adds an object and `cleanPool` clears the pool, releasing and destroying the objects that were in it.  
+A pool owns any number of objects to prevent their destruction for a short period of time.  Pools are handy for temporary objects when you need them to live for more than 10 seconds.  The `poolName` parameter is a unique string that identifies that pool.  You might use your mod's name.  The function `addToPool` retains, adds an object and `cleanPool` clears the pool, releasing the objects that were in it.  
 
 Example:
  ```lua
