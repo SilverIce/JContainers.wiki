@@ -1,8 +1,9 @@
 * [[Home]]
 * [[Getting Started]]
 
-* [[Container Types]]
-* [[Memory Management]]
+**API Reference**
+  * [[Container Types]]
+  * [[Memory Management]]
 
-* [[Examples]]
+**Examples**
   * [[nothing]]
