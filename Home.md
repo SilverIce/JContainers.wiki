@@ -23,4 +23,4 @@ JC was created to solve the following CK problems:
 ## Further reading
 
 - [[Getting-Started]]
-- [[Tutorial]]
+- [[Examples]]
