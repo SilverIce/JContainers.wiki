@@ -7,8 +7,10 @@ JContainers (JSON Containers or just JC) is data structures framework for Skyrim
 - Path resolving - simplifies access to nested data
 - Lua (in progress) - The main purpose is to minimize the amount of cumbersome Papyrus code needed to handle data by moving it into Lua scripts
 
-## The problem and short overview
+## The problem
 
-- No data structures. Stock array size is not dynamically resizeable, size limited by 128 items.
+- No data structures. What we have is just stock array which is not dynamically resizeable, size limited by 128 items, may contain only single type of item (form, float, integer, string or boolean)
+- No associative containers
+- No way to build hierarchic data structures (combine data structures)
+- CK does not provide a way to store a custom data. This issue often turns into huge script files filled with lot of hardcode. JC offers JSON files what you can read data from.
 
-Papyrus is an overly simplified language. In _most_ cases Papyrus is sufficient for a modder's needs. In other cases in a result of this simpleness you may get a script containing more data (texts, numbers) than a code. Some may find useful ability to share data between sa
