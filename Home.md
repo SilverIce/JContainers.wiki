@@ -11,7 +11,9 @@ JContainers (JSON Containers or just JC) is data structures framework for Skyrim
 - Lua (in progress) - The main purpose is to minimize the amount of cumbersome Papyrus code needed to handle data by moving it into Lua scripts
 - Threadsafe - means you can modify/read a container from a different scripts (threads) and the container will still be in a consistent state. Local locking - process of modifying/reading a container in one thread does not blocks another thread in process of modifying another container.
 
-## The problem
+## The purpose
+
+JC was created to solve the following CK problems:
 
 - No data structures. What we have is just stock array which is not dynamically resizeable, size limited by 128 items, may contain only single type of item (form, float, integer, string or boolean)
 - No associative containers
