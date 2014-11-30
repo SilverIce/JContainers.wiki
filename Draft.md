@@ -5,7 +5,7 @@ Let's change player's race via _racemenu_ command, but before doing this, we'll 
 ```lua
 function backupSkills(objectreference plr)
 	-- read a file containing Skyrim's skills
-	int jSkillList = JValue.readFromFile("Data/jSkillList.json")
+	int jSkillList = JValue.readFromFile("Data/SkillList.json")
 	-- create JMap container object
 	int jBackup = JMap.object()
 	-- cycle through jSkillList's elements (strings)
