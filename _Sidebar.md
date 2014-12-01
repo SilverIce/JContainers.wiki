@@ -1,7 +1,7 @@
 * [[Home]]
 * [[Getting Started]]
 
-**API Reference**
+**Reference Manual**
   * [[Container Types]]
   * [[Memory Management]]
 
