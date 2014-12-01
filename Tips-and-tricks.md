@@ -8,7 +8,7 @@
  int i = 0
  while i < 2000
    int jlist = JArray.object()
-  ...
+   ...
  endwhile
  ```
  Example of re-use:
@@ -17,7 +17,8 @@
  int i = 0
  while i < 2000
    JValue.clear(jlist)
-  ...
+   ...
  endwhile
  ```
+ Either it's design pitfall (well, alternative way would reduce object's lifetime which may break backward compatibility, introduce new function to force system destroy the object or leave it as it is).
  
