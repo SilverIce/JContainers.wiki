@@ -20,5 +20,5 @@
    ...
  endwhile
  ```
- Either it's design pitfall (well, alternative way would reduce object's lifetime which may break backward compatibility, introduce new function to force system destroy the object or leave it as it is).
+ Either it's design pitfall (well, alternative way would reduce object's lifetime which may break backward compatibility or introduce new function capable to force system destroy the object or leave it as it is).
  
