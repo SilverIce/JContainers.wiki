@@ -13,7 +13,7 @@ JContainers (JSON Containers or just JC) is data structures framework for Skyrim
 
 ## The purpose
 
-JC was created to solve the following CK problems:
+JC was created to solve the following Papyrus problems:
 
 - No data structures. What we have is just stock array which is not dynamically resizeable, size limited by 128 items, may contain only single type of item (form, float, integer, string or boolean)
 - No associative containers
