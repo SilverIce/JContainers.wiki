@@ -19,7 +19,7 @@ Serialization:
 int playerData = JMap.object()
 JMap.setForm(playerData, "actor", playerForm)
 JMap.setInt(playerData, "level", playerForm.GetLevel())
-JValue.writeToFile(playerData, "Data/playerInfo.txt")
+JValue.writeToFile(playerData, JContainers.userDirectory() + "playerInfo.txt")
 ```
 
 Example of serialized JMap containing player's form associated with `"test"` key:
@@ -46,7 +46,7 @@ Example of a serialized array woth a nested form-map container:
 
 Deserialization:
 ```lua
-int data = JValue.readFromFile("Data/playerInfo.txt")
+int data = JValue.readFromFile(JContainers.userDirectory() + "playerInfo.txt")
 int level = JValue.solveInt(data, ".level")
 form player = JValue.solveForm(data, ".actor")
 ```
