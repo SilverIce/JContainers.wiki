@@ -1,5 +1,3 @@
-###Draft page
-
 - Use Sublime Text editor
 - Prefix object's identifiers with `j` or any other keyword. Will help distinguish an object's identifier from a plain number
 - If possible, avoid construction of lots of temporary objects inside of a loop, try re-use. Example below creates 2000 of JArray instances, each instance will exist for ten seconds:
