@@ -27,6 +27,6 @@
  JValue.writeToFile(backup, JContainers.usersDirectory() + "MyBackupFolder/backup.json")
  ```
  Do not mix constant data and user's data. Why:
- - You won't force user to allow Skyrim write into the Data directory
+ - You won't force a users to allow Skyrim write into the Data directory
  - Mod Organizer users are happy as they won't have to deal with their _overwrite-folder_ pollution 
  
