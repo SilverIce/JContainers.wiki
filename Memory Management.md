@@ -27,7 +27,7 @@ Newly created objects (objects created with `object`, `objectWith*`, `all/Keys/V
  > `JValue.releaseObjectsWithTag` complements all `retain` calls with `release` that were ever made to all objects with given tag.
     
  ```lua
-int function releaseAndRetain(int previousObject, int newObject, string tag=None)
+int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```
  It's just a union of retain-release calls. Releases `previousObject`, retains, tags and returns `newObject`. Typical usage:
     
@@ -44,7 +44,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag=None
         return _followers
     endFunction
     function set(int value)
-        _followers = JValue.releaseAndRetain(_followers, value, "uniqueTag")
+        _followers = JValue.releaseAndRetain(_followers, value, "<string identifying your mod>")
     endFunction
  endProperty
     
