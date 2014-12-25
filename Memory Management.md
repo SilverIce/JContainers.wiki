@@ -1,7 +1,5 @@
 Each time a script creates a new string or Papyrus array, Skyrim allocates memory and automatically frees it when nothing is using that string or array anymore.  In JContainers, internally all containers are C++ objects, so Skyrim knows nothing about them and can not manage their lifetime and memory.  You'll have to do a bit of work to properly manage the objects you store with JContainers so that you don't fill up memory with a bunch of unused objects.
 
-The lifetime management model in JContainers is based on object ownership. Any container object may have one or more owners. As long as an object has at least one owner, it continues to exist. If an object has no owners it gets destroyed.
-
 The lifetime management model is based on object ownership. Any container object may have one or more owners. As long as an object has at least one owner, it continues to exist. If an object has no owners it gets destroyed.
 
 Objects' lifetimes are managed by calling following functions:
