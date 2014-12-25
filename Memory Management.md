@@ -64,3 +64,4 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  int tempMap = JValue.addToPool(JMap.object(), "uniquePoolName")
  -- anywhere later:
  JValue.cleanPool("uniquePoolName")
+ ```
