@@ -2,7 +2,7 @@ Each time a script creates a new string or Papyrus array, Skyrim allocates memor
 
 The lifetime management model is based on object ownership. Any container object may have one or more owners. As long as an object has at least one owner, it continues to exist. If an object has no owners it gets destroyed.
 
-Objects' lifetimes are managed by calling following functions:
+Objects' lifetimes are managed by calling following functions, all of them are declared in `JValue` script:
 
 - Retain, release functions:
 
@@ -44,7 +44,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
         return _followers
     endFunction
     function set(int value)
-        _followers = JValue.releaseAndRetain(_followers, value, "<string identifying your mod>")
+        _followers = JValue.releaseAndRetain(_followers, value, "<uniqueTag>")
     endFunction
  endProperty
     
