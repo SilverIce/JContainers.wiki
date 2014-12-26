@@ -12,8 +12,6 @@ JContainers (JSON Containers or just JC) is data structures framework for Skyrim
 
 ## Further reading
 
-If you are new to JC then better start with this:
-
-- [[Getting Started]]
+If you are new to JC then better start reading with [[Getting Started]] page. The purpose of this wiki is not to cover what each function does (see script files for this kind of info.), but give you understanding of how it works together.
 
 Otherwise feel free to visit any page on the right sidebar.
