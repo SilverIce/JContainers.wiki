@@ -19,7 +19,7 @@ function changeRace(objectreference plr, Race rc)
 endfunction
 ```
 
-Let's assume we have a file `SkyrimDir/Data/SkillList.json` containing following lines (not going to list all skills, but note that the last element, "illusion", has no COMA, always):
+Let's assume we have a file `SkyrimDir/Data/SkillList.json` containing following lines (not going to list all skills, but note that the last element, "illusion", has no coma, always, and not because the coma is invisible):
 ```json
   [
 	  "archery",
