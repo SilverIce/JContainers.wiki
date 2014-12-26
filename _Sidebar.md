@@ -2,7 +2,7 @@
 * [[Getting Started]]
 
 **Reference Manual**
-  * [[Container Types]]
+  * [[JC API overview]]
   * [[Lifetime Management]]
   * [[Tips and tricks]]
 
