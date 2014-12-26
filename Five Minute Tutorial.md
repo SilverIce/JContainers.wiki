@@ -1,5 +1,3 @@
-#### Backup skills
-
 Note that this is not complete _Begining->Got-working-mod_ tutorial.
 
 It's known that _racemenu_ command, command that changes PC's race, resets player's skills, thus before changing the race, we'll backup the skills by writing them into a file and will read them back and restore.
