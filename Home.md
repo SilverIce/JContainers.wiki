@@ -16,3 +16,4 @@ If you are new to JC then better start with this:
 
 - [[Getting Started]]
 
+Otherwise feel free to visit any page on the right sidebar.
