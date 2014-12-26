@@ -2,9 +2,8 @@
 
 First and foremost, the game will not crash no matter what data you pass into JContainer functions. The following happens if a function gets called with invalid input (when input cannot be handled properly):
 
-All functions returning new containers return zero identifier. For. ex `JValue.readFromFile("")` returns 0 because of an invalid file path. Zero identifier means non-existing object. It’s ok to pass it into other functions - in that case the function will return the default value.
-
-All functions that read container contents (such as `getFlt`, `solveFlt`, `getStr`, `count`, `allKeys`, etc.) return the default value. For function that return an integer or float, the default value is 0, for functions that return a string the default value is "", for functions that return a form the default value is `None`, and for functions that return a container the default value is 0.
+- All functions returning new containers return zero identifier. For. ex `JValue.readFromFile("")` returns 0 because of an invalid file path. Zero identifier means non-existing object. It’s ok to pass it into other functions - in that case the function will return the default value.
+- All functions that read container contents (such as `getFlt`, `solveFlt`, `getStr`, `count`, `allKeys`, etc.) return the default value. For function that return an integer or float, the default value is 0, for functions that return a string the default value is "", for functions that return a form the default value is `None`, and for functions that return a container the default value is 0.
 
 ### Object persistence
 
