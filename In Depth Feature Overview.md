@@ -81,7 +81,8 @@ JValue.solveIntSetter(info, ".numbers[0]", 10)
 ### Collection operators
 
 >**Important**
-> Collection operators is deprecated feature and will be replaced with [Lua](JC.md#lua)
+> Collection operators is deprecated feature and will be replaced with [Lua](JC.md#lua).
+> Avoid use of deprecate features!
 
 This feature allows executing functions on collection (container) elements. It's accessible via solve* functions.
 Syntax:
