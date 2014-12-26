@@ -39,6 +39,7 @@ function backupSkills(objectreference plr)
 	int i = JValue.count(jSkillList)
 	while i > 0
 		i -= 1
+		-- retrieves skill-string at index 2, 1 and 0
 		string skill = JArray.getStr(jSkillList, i)
 		int value = plr.getAV(skill)
 		-- fill backup with {skill: value} associations
