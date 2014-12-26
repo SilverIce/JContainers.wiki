@@ -1,3 +1,5 @@
+## Motivating Example
+
 Note that this is not complete _Begining->Got-working-mod_ tutorial.
 
 It's known that _racemenu_ command, command that changes PC's race also resets skills to defaults, thus before race change, we'll backup the skills by writing them into a file and will read them back and restore.
@@ -119,3 +121,11 @@ function restoreSkills(objectreference plr, int jBackup)
 	endwhile
 endfunction
 ```
+
+## Conclusion
+
+The example above shows only the basic usage and does not cover all the features. Where you can go from here:
+
+- Learn more about container types - [[Container Types]]
+- [[Feature Overview In Depth]]
+- [[More Examples]]
