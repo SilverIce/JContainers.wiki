@@ -3,7 +3,7 @@
 
 **Reference Manual**
   * [[Container Types]]
-  * [[Memory Management]]
+  * [[Lifetime Management]]
   * [[Tips and tricks]]
 
 **Examples**
