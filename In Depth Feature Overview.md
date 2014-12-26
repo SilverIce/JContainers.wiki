@@ -174,13 +174,13 @@ Typical usage may look like:
  JValue.evalLuaInt(obj, "return jc.find(jobject, function(x) return x.theSearchString == 'b' end")
  ```
 
-- you write your own functionality in a _Data/SKSE/Plugins/JCData/lua/frostfall.lua_ file:
+- you write your own functionality in a _Data/SKSE/Plugins/JCData/lua/frostfall/init.lua_ file:
 
  ```lua
- -- frostfall module depends on jc.count function from 'JCData/lua/jc.lua'
- require 'jc'
+ -- frostfall module depends on jc.count function from 'JCData/lua/jc/init.lua'
+ local jc = require 'jc'
  
- frostfall = {}
+ local frostfall = {}
  
  function frostfall.countItemsLessAndGreaterThan(collection, less, greater)
      return jc.count(collection, function(x)
