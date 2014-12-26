@@ -1,10 +1,10 @@
-### API usage notes
+### Default values
 
 First and foremost, the game will not crash no matter what data you pass into JContainer functions. The following happens if a function gets called with invalid input (when input cannot be handled properly):
 
 All functions returning new containers return zero identifier. For. ex `JValue.readFromFile("")` returns 0 because of an invalid file path. Zero identifier means non-existing object. It’s ok to pass it into other functions - in that case the function will return the default value.
 
-All functions that read container contents (such as `getFlt`, `solveFlt`, `getStr`, `count`, `allKeys`, etc.) return the default value. For function that return an integer or float, the default value is 0, for functions that return a string or form the default value is `None`, and for functions that return a container the default value is 0.
+All functions that read container contents (such as `getFlt`, `solveFlt`, `getStr`, `count`, `allKeys`, etc.) return the default value. For function that return an integer or float, the default value is 0, for functions that return a string the default value is "", for functions that return a form the default value is `None`, and for functions that return a container the default value is 0.
 
 ### Object persistence
 
@@ -12,7 +12,7 @@ Every container object persists in save file until the container gets destroyed.
 
 ### JSON serialization
 
-As said above, it's possible to serialize/deserialize container data (write to or read from an external file). While numbers and strings are serialized in a natural way, storing form information is slightly tricky because JSON knows nothing about Skyrim forms (and also because global form id depends on mod load order). A serialized form is a string prefixed with `"__formData"`, the plugin file name, and the local or global form id (hex or decimal number).
+It's possible to serialize/deserialize container data (write to or read from an external file). While numbers and strings are serialized in a natural way, storing form information is slightly tricky because JSON knows nothing about Skyrim forms (and also because global form id depends on mod load order). A serialized form is a string prefixed with `"__formData"`, the plugin file name, and the local or global form id (hex or decimal number).
 
 Serialization:
 ```lua
