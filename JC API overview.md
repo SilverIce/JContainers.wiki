@@ -28,7 +28,7 @@ And read the data back:
 ```lua
 string text = JArray.getStr(array, 0)
 form actor = JArray.getForm(array, 1)
-int health = JMap.get(map, "health")
+int health = JMap.getInt(map, "health")
 ```
 
 #### JArray
