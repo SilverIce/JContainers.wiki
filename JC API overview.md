@@ -33,7 +33,7 @@ int health = JMap.get(map, "health")
 
 #### JArray
 
-Ordered collection (array) of values. It is dynamically resizeable, and can store any number of values of any combination of types (default Papyrus Arrays are limited at 128 items).
+Ordered collection (array) of values. It is dynamically resizeable, and can store any number of values of any combination of types.
 
 #### JMap and JFormMap
 
@@ -47,7 +47,7 @@ form actor = JMap.getForm(map, "me")
 
 #### JValue
 
-Nothing more that just an interface that shows what functionality JArray, JMap and JFormMap share. So each of them can be emptied, serialized and deserialized to/from JSON and more.
+An interface that shows what functionality JArray, JMap and JFormMap share. So each of them can be emptied, serialized and deserialized to/from JSON and more.
 
 ```lua
 int array = JArray.object()
@@ -92,7 +92,7 @@ To store or retrieve value form-key and string path must be passed:
 
 ```lua
 -- store...
-form me
+form me = GetTargetActor()
 JFormDB.setFlt(me, ".yourModFormStorage.valueKey", 10)
 JFormDB.setStr(me, ".yourModFormStorage.anotherValueKey", "name")
 -- and retrieve values
