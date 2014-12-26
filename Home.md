@@ -1,6 +1,6 @@
 ## What is JContainers?
 
-JContainers (JSON Containers or just JC) is data structures framework for Skyrim, an SKSE plugin. Implements JSON data structures (containers). JContainers features:
+JContainers (JSON Containers or just JC) is data structures framework for Skyrim, an SKSE plugin. Implements JSON data structures (containers). It features:
 
 - Array container - collection of a values (value is any number, text, form or another container). Unlike stock Papyrus array, single JC's array (JArray) can contain any kind of value, can be resized, searched and etc
 - Associative containers (maps) - stores elements formed by a combination of a key value and a mapped value. JMap's keys are strings, JFormMap's keys are forms.
