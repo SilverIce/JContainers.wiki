@@ -1,8 +1,17 @@
-**Backup skills**
+#### Backup skills
 
 Note that this is not complete _Begin->I-got-working-mod_ tutorial.
 
 It's known that _racemenu_ command, command that changes PC's race, resets player's skills, thus before changing the race, we'll backup the skills by writing them into a file and will read them back and restore.
+
+That's how high-level part of the code looks like:
+```lua
+function changeRace(objectreference plr, Race rc)
+  backupSkills(plr)
+  plr.SetRace(rc)
+  restoreSkills(plr)
+endfunction
+```
 
 Let's assume we have a file _SkyrimDir/Data/SkillList.json_ containing following lines (not going to list all the skills in Skyrim, but note that "illusion", the last element, has no COMA"):
 ```json
@@ -69,14 +78,43 @@ endfunction
 
 And finally:
 
+
+#### A bit of variation
+
+Example above is redundant a bit. It stores skills is a file, while we can simply backup the skills into JMap's, change race and restore using that JMap:
+
 ```lua
 function changeRace(objectreference plr, Race rc)
-  backupSkills(plr)
+  int jskills = getSkills(plr)
   plr.SetRace(rc)
-  restoreSkills(plr)
+  restoreSkills(plr, jskills)
+endfunction
+
+int function getSkills(objectreference plr)
+	int jSkillList = JValue.readFromFile("Data/SkillList.json")
+	int jBackup = JMap.object()
+
+	int i = JValue.count(jSkillList)
+	while i > 0
+		i -= 1
+		string skill = JArray.getStr(jSkillList, i)
+		int value = plr.getAV(skill)
+		-- fill backup with {skill: value} associations
+		JMap.setInt(jBackup, skill, value)
+	endwhile
+
+	return jBackup
+endfunction
+
+function restoreSkills(objectreference plr, int jBackup)
+	-- retrieve first JMap's key, skill
+	string skill = JMap.nextKey(jBackup)
+	while skill
+		-- retrieve skill value
+		int value = JMap.getInt(jBackup, skill)
+		plt.setAV(skill, value)
+		-- retrieve next JMap's key
+		skill = JMap.nextKey(jBackup, skill)
+	endwhile
 endfunction
 ```
-
-## A bit of variation
-
-Example above is redundant a bit. It stores skills is a file, while we can simply backup the skills into JMap's, change race and restore using that JMap
