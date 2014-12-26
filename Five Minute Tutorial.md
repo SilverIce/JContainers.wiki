@@ -1,8 +1,8 @@
 Note that this is not complete _Begining->Got-working-mod_ tutorial.
 
-It's known that _racemenu_ command, command that changes PC's race, resets player's skills, thus before changing the race, we'll backup the skills by writing them into a file and will read them back and restore.
+It's known that _racemenu_ command, command that changes PC's race also resets skills to defaults, thus before race change, we'll backup the skills by writing them into a file and will read them back and restore.
 
-That's how high-level part of the code looks like:
+That's how high-level part of a script looks like:
 ```lua
 function changeRace(objectreference plr, Race rc)
   backupSkills(plr)
@@ -11,7 +11,7 @@ function changeRace(objectreference plr, Race rc)
 endfunction
 ```
 
-Let's assume we have a file _SkyrimDir/Data/SkillList.json_ containing following lines (not going to list all the skills in Skyrim, but note that "illusion", the last element, has no COMA"):
+Let's assume we have a file _SkyrimDir/Data/SkillList.json_ containing following lines (not going to list all skills, but note that the last element, "illusion", has no COMA, always):
 ```json
   [
 	  "archery",
@@ -20,13 +20,14 @@ Let's assume we have a file _SkyrimDir/Data/SkillList.json_ containing following
   ]
 ```
 
-Function `backupSkills` backups, writes PC's skills into a _My Games/Skyrim/JCUser/Utilities/skillbackup.json_ file:
+Function `backupSkills` backups, writes PC's skills into _My Games/Skyrim/JCUser/Utilities/skillbackup.json_ file:
 
 ```lua
 function backupSkills(objectreference plr)
 	-- read SkillList.json file containing Skyrim skills
-	-- jSkillList is ["archery","sneak", "illusion"]
-	-- JValue.readFromFile parses the file contents and (since the file is an array of strings) returns an array (instance of JArray) containing strings
+	-- jSkillList is ["archery","sneak", "illusion"] array.
+	-- JValue.readFromFile parses the file contents and
+	-- (since the file is an array of strings) returns an array (instance of JArray) containing strings
 	int jSkillList = JValue.readFromFile("Data/SkillList.json")
 
 	-- instantiate (create) JMap container object to fill it with {skill: number} pairs later
@@ -37,7 +38,7 @@ function backupSkills(objectreference plr)
 	int i = JValue.count(jSkillList)
 	while i > 0
 		i -= 1
-		-- retrieves skill-string at index 2, 1 and 0
+		-- retrieve skill-string at index 2, 1 and 0
 		string skill = JArray.getStr(jSkillList, i)
 		int value = plr.getAV(skill)
 		-- fill backup with {skill: value} associations
