@@ -79,7 +79,7 @@ endfunction
 
 #### A bit of variation
 
-Example above is redundant a bit. It stores the skills in a file, while we can simply backup the skills into instance of JMap, change race and restore the skills using that JMap:
+Example above is redundant a bit. It writes a data into a file and reads it back, while we can simply pass JMap instance containing `{skill: number}` pairs into `restoreSkills` function:
 
 ```lua
 function changeRace(objectreference plr, Race rc)
