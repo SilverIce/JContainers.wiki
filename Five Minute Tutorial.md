@@ -22,6 +22,8 @@ Let's assume we have a file _SkyrimDir/Data/SkillList.json_ containing following
   ]
 ```
 
+Function `backupSkills` backups, writes PC's skills into a _My Games/Skyrim/JCUser/Utilities/skillbackup.json_ file:
+
 ```lua
 function backupSkills(objectreference plr)
 	-- read SkillList.json file containing Skyrim skills
@@ -48,7 +50,7 @@ function backupSkills(objectreference plr)
 endfunction
 ```
 
-In a result of execution of `backupSkills` we'll got a file at _My Games/Skyrim/JCUser/Utilities/skillbackup.json_ containing:
+So, in a result of execution of `backupSkills` we'll got a file at _My Games/Skyrim/JCUser/Utilities/skillbackup.json_ containing:
 ```json
   {
 	  "archery": 30,
@@ -57,7 +59,7 @@ In a result of execution of `backupSkills` we'll got a file at _My Games/Skyrim/
   }
 ```
 
-Now we can change player's race and restore the skills:
+Restore skills:
 
 ```lua
 function restoreSkills(objectreference plr)
@@ -75,9 +77,6 @@ function restoreSkills(objectreference plr)
 	endwhile
 endfunction
 ```
-
-And finally:
-
 
 #### A bit of variation
 
