@@ -5,7 +5,7 @@ JC API declared by the following scripts:
 - Instanceable containers functionality - `JArray`, `JMap`, `JFormMap`. `Instanceable` means you can create multiple instances of arrays, maps, form-maps.
 - `JValue` - in OOP world we'd say that `JArray`, `JMap`, `JFormMap` are inheriting `JValue` functionality.
 - Global containers - `JDB`, `JFormDB`.
-- Utility, install validation functionality - `JContainers`
+- Utility, JC installation validation functionality - `JContainers`
 
 #### Instanceable containers
 
