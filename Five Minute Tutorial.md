@@ -27,10 +27,12 @@ function backupSkills(objectreference plr)
 	-- read SkillList.json file containing Skyrim skills
 	-- jSkillList is ["archery","sneak", "illusion"] array.
 	-- JValue.readFromFile parses the file contents and
-	-- (since the file is an array of strings) returns an array (instance of JArray) containing strings
+	-- (since the file is an array of strings) creates and returns an array (instance of JArray) containing strings
+	-- jSkillList is unique number which identifies the array
 	int jSkillList = JValue.readFromFile("Data/SkillList.json")
 
-	-- instantiate (create) JMap container object to fill it with {skill: number} pairs later
+	-- instantiate (create) a map container (JMap instance) to fill it with {skill: number} pairs later
+	-- jBackup is unique number which identifies the map
 	int jBackup = JMap.object()
 
 	-- cycle through jSkillList's elements (e.g. skills, strings)
@@ -38,7 +40,7 @@ function backupSkills(objectreference plr)
 	int i = JValue.count(jSkillList)
 	while i > 0
 		i -= 1
-		-- retrieve skill-string at index 2, 1 and 0
+		-- retrieve skill-string at index 2, 1 and 0 of jSkillList array
 		string skill = JArray.getStr(jSkillList, i)
 		int value = plr.getAV(skill)
 		-- fill backup with {skill: value} associations
