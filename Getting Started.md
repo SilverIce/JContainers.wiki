@@ -1,3 +1,9 @@
+## Setting up Environment
+
+- Install [SKSE](http://skse.silverlock.org/)
+- Install [JContainers](http://github.com/SilverIce/JContainers/releases/latest)
+- [Optional] Install Sublime Text as described in [Creation Kit Wiki](http://www.creationkit.com/Sublime_Text_Setup). You'll got syntax highlighting and autocompletion
+
 ## Motivating Example
 
 Note that this is not complete _Begining->Got-working-mod_ tutorial.
@@ -13,7 +19,7 @@ function changeRace(objectreference plr, Race rc)
 endfunction
 ```
 
-Let's assume we have a file _SkyrimDir/Data/SkillList.json_ containing following lines (not going to list all skills, but note that the last element, "illusion", has no COMA, always):
+Let's assume we have a file `SkyrimDir/Data/SkillList.json` containing following lines (not going to list all skills, but note that the last element, "illusion", has no COMA, always):
 ```json
   [
 	  "archery",
@@ -22,7 +28,7 @@ Let's assume we have a file _SkyrimDir/Data/SkillList.json_ containing following
   ]
 ```
 
-Function `backupSkills` backups, writes PC's skills into _My Games/Skyrim/JCUser/Utilities/skillbackup.json_ file:
+Function `backupSkills` backups, writes PC's skills into `My Games/Skyrim/JCUser/Utilities/skillbackup.json` file:
 
 ```lua
 function backupSkills(objectreference plr)
@@ -54,7 +60,7 @@ function backupSkills(objectreference plr)
 endfunction
 ```
 
-So, in a result of execution of `backupSkills` we'll got a file at _My Games/Skyrim/JCUser/Utilities/skillbackup.json_ containing:
+So, in a result of execution of `backupSkills` we'll got a file at `My Games/Skyrim/JCUser/Utilities/skillbackup.json` containing:
 ```json
   {
 	  "archery": 30,
