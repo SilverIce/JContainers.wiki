@@ -1,26 +1,34 @@
-#### What are containers?
-JContainers has several types of containers: `JValue`, `JArray`, `JMap`, `JFormMap`, `JDB`, and `JFormDB`.  Each container can store values, which are floats, integers, strings, forms, or another container. 
+#### API overview
 
-#### Container instantiation
+JC API declared by the following scripts:
 
-To use any container object, you must first create (instantiate) it with the `object` function or retrieve it from somewhere:
+- Instanceable containers functionality - `JArray`, `JMap`, `JFormMap`. `Instanceable` means you can create multiple instances of arrays, maps, form-maps.
+- `JValue` - in OOP world we'd say that `JArray`, `JMap`, `JFormMap` are inheriting `JValue` functionality.
+- Global containers - `JDB`, `JFormDB`.
+- Utility, install validation functionality - `JContainers`
+
+#### Instanceable containers
+
+To use any instanceable object, you must first create (instantiate) it with the `object` function or retrieve it from somewhere:
 
 ```lua
 int array = JArray.object()
-int anotherArray = JDB.solveObj(".myArray")
 int map = JMap.object()
+int anotherArray = JDB.solveObj(".myArray")
 ```
 Any function that returns an 'object' actually returns its **identifier**. An identifier is a unique number that ranges from 1 to 2^31. Each container is distinguished by this identifier.  It's almost the only way to interact with a container.
 
-Once created, you may put data in the array:
+Once created, you may put data in the array, the map:
 ```lua
 JArray.addStr(array, "it’s me")
 JArray.addForm(array, GetTargetActor())
+JMap.setInt(map, "health", GetTargetActor().getAV("health"))
 ```
-And read the array's contents:        
+And read the data back:        
 ```lua
 string text = JArray.getStr(array, 0)
 form actor = JArray.getForm(array, 1)
+int health = JMap.get(map, "health")
 ```
 
 #### JArray
@@ -30,6 +38,7 @@ Ordered collection (array) of values. It is dynamically resizeable, and can stor
 #### JMap and JFormMap
 
 Both are **associative** containers (sets of unique keys and values where each key associated with one **value**). Each key must be unique within a given container. In a JMap, a key is a string, while a JFormMap key is a form (a form is any actor, item, quest, spell - almost everything in Skyrim).
+
 ```lua
 int map = JMap.object()
 JMap.setForm(map, "me", GetTargetActor())
