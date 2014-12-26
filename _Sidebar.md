@@ -1,8 +1,5 @@
 * [[Home]]
-
-**Getting Started**
-  * [[Setting up Environment]]
-  * [[Five Minute Tutorial]]
+* [[Getting Started]]
 
 **Reference Manual**
   * [[Container Types]]
