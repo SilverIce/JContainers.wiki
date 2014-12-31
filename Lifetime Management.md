@@ -1,8 +1,8 @@
 #### Intro
 
-Lifetime management functionality allows you change the way JC manages object's lifetime. By default, for the purposes of cleaning memory, an object which is not referenced directly or indirectly by JDB or JFormDB gets destroyed after ~10 seconds.
+Lifetime management functionality allows you change the way JC manages object's lifetime. By default, for the purposes of cleaning garbage, temporary objects (and to prevent a safe file pollution), an object which is not referenced directly or indirectly by JDB or JFormDB gets destroyed after ~10 seconds.
 
-It's not obligation to use this functionality and some may not need it at all. The functionality requires an understanding of how lifetime management model works so that you don't fill up memory with a bunch of unused objects.
+It's not obligation to use this functionality and some may not need it at all. The functionality requires an understanding of how lifetime management model works so that you don't fill up memory and a save file with a bunch of unused objects.
 
 #### The Main Part 
 
