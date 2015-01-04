@@ -4,6 +4,26 @@ Lifetime management functionality allows you change the way JC manages object's 
 
 It's not obligation to use this functionality and some may not need it at all. The functionality requires an understanding of how lifetime management model works so that you don't fill up memory and a save file with a bunch of unused objects.
 
+#### The problem. Why you _may_ need to use and understand lifetime management functionality
+
+- A function execution take too much time to finish. Thus an object created in the beginning of the function execution gets destroyed:
+
+ ```lua
+ int function myFunc(Actor[] actors)
+    int o = JArray()
+    int i = actors.Length
+    while i > 0
+      i -= 1
+      -- some long-running operation
+      Utility.Wait(4.0)
+      JArray.addForm(o, actors[i])
+    endwhile
+    return o
+ endfunction
+ ```
+
+- Either you intentionally do not want anyone to access your mod info, and avoid use of JDB or JFormDB. Use case - [[More-Examples#followers-example]]
+
 #### The Main Part 
 
 Each time a script creates a new string or Papyrus array, Skyrim engine allocates memory and automatically frees it when nothing is using that string or array anymore. JC is an 'alien', not a native part of the engine, so the engine knows nothing about an objects created by JC and can not manage their lifetime and memory.
