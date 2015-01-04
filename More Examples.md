@@ -116,6 +116,12 @@ function setEmotionScale(float scale)
         NetImmerse.SetNodeScale(plr, JArray.getStr(data, 0), nodeScale, False)
     endWhile
 endfunction
+
+-- method that gets called once user uninstalls it via MCM
+function modUninstallMethod()
+    -- remove the emotionInterpolation info to not pollute a save file
+    JDB.setObj("emotionInterpolation", 0)
+endfunction
 ```
 
 ### Followers example
@@ -176,7 +182,7 @@ int property followers hidden
     function set(int value)
         -- retainAndRelease releases previous _followers object
         -- and owns (retains) a new
-        _followers = JValue.releaseAndRetain(_followers, value)
+        _followers = JValue.releaseAndRetain(_followers, value, "<myAwesomeMod>")
     endFunction
 endProperty
 
