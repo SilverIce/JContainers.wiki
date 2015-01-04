@@ -22,7 +22,7 @@ It's not obligation to use this functionality and some may not need it at all. T
  endfunction
  ```
 
-- Either you intentionally do not want anyone to access your mod info, and avoid use of JDB or JFormDB. Use case - [[More-Examples#followers-example]]
+- Either you intentionally do not want anyone to access your mod information, and avoid use of JDB or JFormDB (slight absurd as others still can access yours mod forms, properties, functions). Use case - [[More-Examples#followers-example]]
 
 #### The Main Part 
 
