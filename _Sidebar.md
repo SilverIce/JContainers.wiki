@@ -1,8 +1,8 @@
 * [[Home]]
 * [[Getting Started]]
 
-**Reference Manual**
-  * [[JC API overview]]
+**Overview**
+  * [[JC API]]
   * [[In Depth Feature Overview]]
   * [[Lifetime Management]]
   * [[Tips and tricks]]
