@@ -70,30 +70,41 @@ string function lightingType()
 endfunction
 ```
 
-### Config reading 2
+### Facial emotions
 
-Let it be a script that modifies model bone scales (interpolates scales between min and max) and needs configuration data to be imported from file:
+This is a script that smoothly changes PC's facial emotions from a one state to another. It's simple script, so there are two states only, a value `scale` describes emotional state, 0.0 is the first emotional state, 1.0 is the second. Anything in between is mix of both.
+
+It's achieved by modifying model's bone scales. We need configuration data to be imported from a file `Data/emotionInterpolation.txt`. The file contents:
+
 ```json
 [
-    ["NPC Head [Head]", 0, -0.33],
-    ["NPC Spine [Spn0]", -0.133, -0.3],
-    ["NPC Spine1 [Spn1]", 0, 0.433],
-    ["NPC Spine2 [Spn2]", 0, -0.167]
+    ["hkPhoneme:f:DialogueFear", 0, -0.33],
+    ["hkPhoneme:f:DialogueHappy", -0.133, -0.3],
+    ["hkPhoneme:f:DialogueSad", 0, 0.433],
+    ["hkPhonemes:f:LookLeft", -0.2, 0.0]
 ]
 ```
-What you see here is one array that contains 4 sub-arrays and each sub-array contains model bone name, minimum and maximum scale.Then script would look like:
+
+What you see here is one array that contains 4 sub-arrays and each sub-array contains model bone name, minimum and maximum scale. Then a script would look like:
 
 ```lua
-EventOnEffectStart(Actor akTarget, Actor akCaster)
-    --  read config file from game root folder and associate it with "scaleMod" key
-    JDB.setObj("scaleMod", JValue.readFromFile("scale.txt"))
-Endevent
 
-function setScale(float scale)
+-- retrieve scale info
+int getScaleInfo()
+  int info = JDB.solveObj(".emotionInterpolation")
+  if !info
+    info = JValue.readFromFile("Data/emotionInterpolation.txt")
+    -- cache emotionInterpolation data, so the next time we won't read it again
+    JDB.setObj("emotionInterpolation", info)
+  endif
+  return info
+endfunction
+
+function setEmotionScale(float scale)
     objectreference plr = GetTargetActor()
     
     -- retrieve config
-    int config = JDB.solveObj(".scaleMod")
+    int config = getScaleInfo()
     
     -- iterate over array & calculate bone scale
     int i = JArray.count(config)
