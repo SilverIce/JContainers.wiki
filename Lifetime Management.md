@@ -6,7 +6,7 @@ It's not obligation to use this functionality and some may not need it at all. T
 
 #### Use-cases. Why you _may_ need to use and understand lifetime management functionality
 
-- A function execution take too much time to finish. Thus an object created in the beginning of the function execution having a big chance to be destroyed before function return:
+- A function execution takes too much time. Thus an object created in the beginning of the function execution having a big chance to be destroyed before the function returns:
 
  ```lua
  int function myFunc(Actor[] actors)
