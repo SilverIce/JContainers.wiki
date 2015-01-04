@@ -6,11 +6,11 @@ It's not obligation to use this functionality and some may not need it at all. T
 
 #### The problem. Why you _may_ need to use and understand lifetime management functionality
 
-- A function execution take too much time to finish. Thus an object created in the beginning of the function execution gets destroyed:
+- A function execution take too much time to finish. Thus an object created in the beginning of the function execution having a big chance to be destroyed before function return:
 
  ```lua
  int function myFunc(Actor[] actors)
-    int o = JArray()
+    int o = JArray.object()
     int i = actors.Length
     while i > 0
       i -= 1
