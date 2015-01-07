@@ -22,12 +22,16 @@ It's not obligation to use this functionality and some may not need it at all. T
  endfunction
  ```
 
-- A function gets called very often, creates buch of unused objects. Due to 10 sec lifetime guarantee applied to a newly create objects, the objects created by that function are forced to persist for that perod of time. It's desirable to help JC by telling that an object not needed anymore (with `JValue.zeroLifetime` function):
+ Use of pools helps avoid the issue.
+
+- A function gets called very often, creates buch of unused objects. Due to 10 sec lifetime guarantee applied to a newly created objects, the objects created by that function are forced to persist for that perod of time. It's desirable to help JC by telling that an objects are not needed anymore (with `JValue.zeroLifetime` function):
 
  ```lua
  int function getKeyIndex(int map, string key) global
+    -- initially `keys` array lifetime set to 10 sec 
     int keys = JMap.allKeys(map)
     int index = JArray.findStr(keys, key)
+    -- reduces `keys` lifetime to minimum
     JValue.zeroLifetime(keys)
     return index
  endfunction
@@ -51,8 +55,13 @@ int function release(int object)
 function releaseObjectsWithTag(string tag)
  ```
  JContainers uses simple owner counting (reference counting). Each object has a counter.  When an object gets inserted into another container or `JValue.retain` is called on that object, the object's counter increases by 1. When the object gets removed from a container or released via `JValue.release`, the reference counter decreases by 1.
-When the reference counter reaches zero, the object is temporarily owned for roughly 10 seconds. During this period of time the object have a _last chance to survive_ and gets destroyed if nobody owns it.
-Newly created objects (objects created with `object`, `objectWith*`, `all/Keys/Values` or `readFromFile`) also have that _last chance to survive_.
+
+ JC temporarily (for ~10 sec) `prolongs lifetime`, i.e. owns an object, preventing the object destruction, in the following cases:
+
+ - Newly created object (for instance an object created with `object`, `objectWith*`, `all/Keys/Values` or `readFromFile` functions) gets returned to Papyrus.
+ - An object A has no owners except another object B. When B gets destoyed, A gets released, A's reference count reaches zero, A's lifetime gets prolonged
+
+ JC stops temporarily own an object if a user invokes `JValue.release` or `JValue.releaseAndRetain` on that object as a user explicitly tells that the object is not needed anymore.
 
  Illustration of reference counting:
  ![Illustration](https://camo.githubusercontent.com/bb8bc23e85d9308339679f27eab42de28acc192d/68747470733a2f2f6c68342e676f6f676c6575736572636f6e74656e742e636f6d2f2d3151374b2d3376543645382f55314b6b4b585641654f492f41414141414141414143452f4f6965662d3439474b59732f73302f6a636f6e7461696e657273253235323532302d25323532353230726561646d65253235323532302d2532353235323074656d702e706e67)
@@ -89,6 +98,10 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
     
  int _followers = 0
  ```
+
+- `JValue.zeroLifetime` function:
+
+ Use case described above. As `JValue.release` function, it tells JC to stop temporarily own an object. DOES NOT releases an object.
 
 - Pools: 
 
