@@ -6,7 +6,7 @@ It's not obligation to use this functionality and some may not need it at all. T
 
 #### Use-cases. Why you _may_ need to use and understand lifetime management functionality
 
-- A function execution takes too much time. Thus an object created in the beginning of the function execution having a big chance to be destroyed before the function returns:
+- A function execution takes too much time. Thus an object created in the beginning of the function execution have a big chance to be destroyed before the function returns:
 
  ```lua
  int function myFunc(Actor[] actors)
@@ -19,6 +19,17 @@ It's not obligation to use this functionality and some may not need it at all. T
       JArray.addForm(o, actors[i])
     endwhile
     return o
+ endfunction
+ ```
+
+- A function gets called very often, creates buch of unused objects. Due to 10 sec lifetime guarantee applied to a newly create objects, the objects created by that function are forced to persist for that perod of time. It's desirable to help JC by telling that an object not needed anymore (with `JValue.zeroLifetime` function):
+
+ ```lua
+ int function getKeyIndex(int map, string key) global
+    int keys = JMap.allKeys(map)
+    int index = JArray.findStr(keys, key)
+    JValue.zeroLifetime(keys)
+    return index
  endfunction
  ```
 
