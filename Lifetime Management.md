@@ -24,15 +24,15 @@ It's not obligation to use this functionality and some may not need it at all. T
 
  Use of pools helps avoid the issue.
 
-- A function gets called very often, creates buch of unused objects. Due to 10 sec lifetime guarantee applied to a newly created objects, the objects created by that function are forced to persist for that perod of time. It's desirable to help JC by telling that an objects are not needed anymore (with `JValue.zeroLifetime` function):
+- A function gets called very often, creates buch of unused objects. Due to 10 sec lifetime guarantee applied to a newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JC by telling that the objects are not needed anymore (with `JValue.zeroLifetime` function):
 
  ```lua
  int function getKeyIndex(int map, string key) global
-    -- initially `keys` array lifetime set to 10 sec 
-    int keys = JMap.allKeys(map)
-    int index = JArray.findStr(keys, key)
-    -- reduces `keys` lifetime to minimum
-    JValue.zeroLifetime(keys)
+    -- initially `keysArray` array lifetime set to 10 sec 
+    int keysArray = JMap.allKeys(map)
+    int index = JArray.findStr(keysArray, key)
+    -- reduces `keysArray` lifetime to minimum
+    JValue.zeroLifetime(keysArray)
     return index
  endfunction
  ```
