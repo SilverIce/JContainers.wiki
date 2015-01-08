@@ -11,43 +11,60 @@ Every container object persists in save file until the container gets destroyed.
 
 ### JSON serialization
 
-It's possible to serialize/deserialize container data (write to or read from an external file). While numbers and strings are serialized in a natural way, storing form information is slightly tricky because JSON knows nothing about Skyrim forms (and also because global form id depends on mod load order). A serialized form is a string prefixed with `"__formData"`, the plugin file name, and the local or global form id (hex or decimal number).
+The feature allows store or load a container's contents (and every container it references) into or from a [JSON-formatted](http://www.json.org/), UTF-8 encoded (without BOM) file.
 
-Serialization:
-```lua
-int playerData = JMap.object()
-JMap.setForm(playerData, "actor", playerForm)
-JMap.setInt(playerData, "level", playerForm.GetLevel())
-JValue.writeToFile(playerData, JContainers.userDirectory() + "playerInfo.txt")
+Most of encoding is straightforward. JArray get encoded into JSON-array, JMap - into JSON-object. Conversion table: 
+
+Papyrus  | JSON
+------------- | -------------
+JArray | array, []
+JMap  | object, {}
+JFormMap | object, {"__formData": null}
+Form | string, "__formData&#124;PluginName.esp&#124;0xform-id-as-hex-number" or "__formData&#124;&#124;0xform-id-as-hex-number" in case of dynamic, 0xff* forms
+integer | number
+float | number
+string | string
+None | null
+boolean | number, if true then 1 otherwise 0
+link | string, "__reference&#124.path.to[10].another.object"
+
+JSON is a tree structure, but JC allows serialize graphs, even cyclic one. JC does not create duplicates during serialization - if an object was already serialized, and can be met few times during serialization traversal,  a `link` to already serialized object gets created. For example, an array which references itself will be encoded into:
+
+```json
+["__reference|"]
 ```
+Another example:
 
-Example of serialized JMap containing player's form associated with `"test"` key:
 ```json
 {
-    "test": "__formData|Skyrim.esm|0x14",
+"key1": [[]],
+"link-to-inner-array": "__reference|.key1[0]"
+}
+```
+
+More examples. In a result of this:
+```lua
+int playerData = JMap.object()
+JMap.setForm(playerData, "actor", Game.GetPlayer())
+JMap.setForm(playerData, "name", Game.GetPlayer().GetName())
+JMap.setInt(playerData, "level", Game.GetPlayer().GetLevel())
+JValue.writeToFile(playerData, JContainers.userDirectory() + "playerInfo.txt")
+```
+we'll got a file at `MyGames/Skyrim/playerInfo.txt` containing following lines:
+```json
+{
+    "actor": "__formData|Skyrim.esm|0x14",
     "name": "Elsa",
     "level": 2
 }
 ```
-Example of a serialized array woth a nested form-map container:
-```json
-[
-    0,
-    1.5,
-    {
-        "__formData": null,
-        "__formData|Skyrim.esm|0xc0ffee" : "coffee",
-        "__formData|Dawnguard.esm|0xc0a1bd" : 2.5,
-    },
-    "just a string"
-]
-```
 
-Deserialization:
+Deserialization example:
 ```lua
 int data = JValue.readFromFile(JContainers.userDirectory() + "playerInfo.txt")
-int level = JValue.solveInt(data, ".level")
-form player = JValue.solveForm(data, ".actor")
+int level = JMap.getInt(data, "level")
+form player = JMap.getForm(data, "actor")
+string name = JMap.getStr(data, "name")
 ```
 
 ### Path resolving
