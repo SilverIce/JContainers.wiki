@@ -2,7 +2,7 @@
 * [[Getting Started]]
 
 **Overview**
-  * [[JC API]]
+  * [[Papyrus API]]
   * [[In Depth Feature Overview]]
   * [[Lifetime Management]]
   * [[Tips and tricks]]
