@@ -103,7 +103,10 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
 
 - `JValue.zeroLifetime` function:
 
- Use case described above. As `JValue.release` function, it tells JC to stop temporarily own an object. DOES NOT releases an object.
+ ```lua
+ int function zeroLifetime(int object)
+ ```
+ Use case described above. As `JValue.release` function, it tells JC to stop temporarily own an object, returns the object. It does not releases an object.
 
 - Pools: 
 
