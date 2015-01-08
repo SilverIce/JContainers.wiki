@@ -132,6 +132,6 @@ endfunction
 
 The example above shows only the basic usage and does not cover all the features. Where you can go from here:
 
-- Learn more about container types - [[JC API overview]]
+- [[Papyrus API]]
 - [[In Depth Feature Overview]]
 - [[More Examples]]
