@@ -73,7 +73,9 @@ function releaseObjectsWithTag(string tag)
     
  > **Important**
  > `JValue.releaseObjectsWithTag` complements all `retain` calls with `release` that were ever made to all objects with given tag.
-    
+
+- `JValue.releaseAndRetain` function:
+
  ```lua
 int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```
