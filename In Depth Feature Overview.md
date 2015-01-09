@@ -21,12 +21,12 @@ JArray | array, []
 JMap  | object, {}
 JFormMap | object, {"__formData": null}
 Form | string, "__formData&#124;PluginName.esp&#124;0xform-id-as-hex-number" or "__formData&#124;&#124;0xform-id-as-hex-number" in case of dynamic, 0xff* forms
-integer | number
-float | number
-string | string
+Integer | number
+Real | number
+String | string
 None | null
-boolean | number, if true then 1 otherwise 0
-link | string, "__reference&#124.path.to[10].another.object"
+Integer, if true then 1 otherwise 0 | boolean, _JSON -> Papyrus direction only_
+Link | string, "__reference&#124;.path.to[10].another.object"
 
 JSON is a tree structure, but JC allows serialize graphs, even cyclic one. JC does not create duplicates during serialization - if an object was already serialized, and can be met few times during serialization traversal,  a `link` to already serialized object gets created. For example, an array which references itself will be encoded into:
 
@@ -37,8 +37,8 @@ Another example:
 
 ```json
 {
-"key1": [[]],
-"link-to-inner-array": "__reference|.key1[0]"
+  "key1": [[]],
+  "link-to-inner-array": "__reference|.key1[0]"
 }
 ```
 
