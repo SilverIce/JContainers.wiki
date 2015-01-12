@@ -3,7 +3,7 @@
 
 **Overview**
   * [[Papyrus API]]
-  * [[In Depth Feature Overview]]
+  * [[Feature Overview]]
   * [[Lifetime Management]]
   * [[Tips and tricks]]
 
