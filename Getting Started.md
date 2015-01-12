@@ -133,5 +133,5 @@ endfunction
 The example above shows only the basic usage and does not cover all the features. Where you can go from here:
 
 - [[Papyrus API]]
-- [[In Depth Feature Overview]]
+- [[Feature Overview]]
 - [[More Examples]]
