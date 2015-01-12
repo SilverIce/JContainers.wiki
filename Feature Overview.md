@@ -13,14 +13,14 @@ Every container object persists in save file until the container gets destroyed.
 
 The feature allows store or load a container's contents (and every container it references) into or from a [JSON-formatted](http://www.json.org/), UTF-8 encoded (without BOM) file.
 
-Most of encoding is straightforward. JArray get encoded into JSON-array, JMap - into JSON-object. Conversion table: 
+Most of Papyrus-JSON conversion is straightforward:
 
 Papyrus  | JSON
 ------------- | -------------
 JArray | array, []
 JMap  | object, {}
 JFormMap | object, {"__formData": null}
-Form | string, "__formData&#124;PluginName.esp&#124;0xform-id-as-hex-number" or "__formData&#124;&#124;0xform-id-as-hex-number" in case of dynamic, 0xff* forms
+Form | string, "__formData&#124;PluginName.esp&#124;formId" or "__formData&#124;&#124;formId" in case of dynamic, 0xff* forms. `formId` is either hex number prefixed with `0x` either decimal number.
 Integer | number
 Real | number
 String | string
