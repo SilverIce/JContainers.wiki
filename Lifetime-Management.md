@@ -64,6 +64,7 @@ function releaseObjectsWithTag(string tag)
  JC stops temporarily own an object if a user invokes `JValue.release` or `JValue.releaseAndRetain` on that object as a user explicitly tells that the object is not needed anymore.
 
  > **Important**
+ >
  > The caller of `JValue.retain` is responsible for releasing an object. Not released object will remain in save file forever. The worst thing is that such object may contain lot of another objects and these objects may also contain objects, thus whole graph of objects will hang in a memory and a save file.
 
  Illustration of reference counting:
@@ -72,6 +73,7 @@ function releaseObjectsWithTag(string tag)
  In the above `retain` and `releaseObjectsWithTag` functions, you'll notice a string parameter called the "tag".  A tag is a unique string that identifies objects.  You could use your mod's name as a tag.  Passing in `""` as a tag removes the tag from an object. Tags are useful to help prevent forgetting to release an object.  Or, Papyrus may throw an error in between calls to `retain` and `release` for a given object, thus preventing that object from ever being released.  By tagging an object, it's extremely easy to release it at any time by releasing all objects with that tag by calling `JValue.releaseObjectsWithTag`.
     
  > **Important**
+ >
  > `JValue.releaseObjectsWithTag` complements all `retain` calls with `release` that were ever made to all objects with given tag.
 
 - `JValue.releaseAndRetain` function:
