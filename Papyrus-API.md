@@ -2,8 +2,8 @@
 
 JC API declared by the following scripts:
 
-- Instanceable containers, an objects - `JArray`, `JMap`, `JFormMap`. `Instanceable` means you can create multiple instances of arrays, maps, form-maps (the same way like you can have multiple arrays, strings in Papyrus)
-- `JValue` - in OOP world we'd say that `JArray`, `JMap`, `JFormMap` are inheriting `JValue` functionality.
+- Instanceable containers, an objects - `JArray`, `JMap`, `JFormMap`, `JIntMap`. `Instanceable` means you can create multiple instances of arrays, maps, form-maps (the same way like you can have multiple arrays, strings in Papyrus)
+- `JValue` - in OOP world we'd say that `JArray`, `JMap`, `JFormMap`, `JIntMap` are inheriting `JValue` functionality.
 - Global containers - `JDB`, `JFormDB`. Unlike instanceable containers, there is only one instance of JDB, JFormDB, and you don't have to create them
 - Utility, JC installation validation - `JContainers`
 
@@ -35,9 +35,9 @@ int health = JMap.getInt(map, "health")
 
 Ordered collection (array) of values. It is dynamically resizeable, and can store any number of values of any combination of types.
 
-#### JMap and JFormMap
+#### JMap, JFormMap and JIntMap
 
-Both are **associative** containers (sets of unique keys and values where each key associated with one **value**). Each key must be unique within a given container. In a JMap, a key is a string, while a JFormMap key is a form (a form is any actor, item, quest, spell - almost everything in Skyrim).
+All of them are **associative** containers (sets of unique keys and values where each key associated with one **value**). Each key must be unique within a given container. In a JMap, a key is a string, while a JFormMap key is a form (a form is any actor, item, quest, spell - almost everything in Skyrim). In a JIntMap key is, obviously, an integer value.
 
 ```lua
 int map = JMap.object()
@@ -69,6 +69,7 @@ Typical JDB usage would involve:
 1. Setup (during mod installation) where you specify `root key` name. In example below root key is `frostfall`.
 
  > **Important**
+ >
  > Choose root name carefully to avoid clashes with rest of JDB root keys and with JFormDB storage names.
 
 2. Access data:
