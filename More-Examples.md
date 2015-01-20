@@ -70,9 +70,9 @@ string function lightingType()
 endfunction
 ```
 
-### Facial emotions
+### Facial expressions
 
-This is a script that smoothly changes PC's facial emotions from a one state to another. It's simple script, so there are two states only, a value `scale` describes emotional state, 0.0 is the first emotional state, 1.0 is the second. Anything in between is mix of both.
+This is a script that smoothly changes PC's expression from a one to another. It's simple script, so there are two states only, a value `scale` describes emotional state, 0.0 is the first emotional state, 1.0 is the second. Anything in between is mix of both.
 
 It's achieved by modifying model's bone scales. We need configuration data to be imported from a file `Data/emotionInterpolation.txt`. The file contents:
 
