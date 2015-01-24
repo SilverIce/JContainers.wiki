@@ -19,7 +19,8 @@ Papyrus  | JSON
 ------------- | -------------
 JArray | array, []
 JMap  | object, {}
-JFormMap | object, {"__formData": null}
+JFormMap | object, {"__metaInfo": {"typeName": "JFormMap" } }
+JIntMap | object, {"__metaInfo": {"typeName": "JIntMap" } }
 Form | string, "__formData&#124;PluginName.esp&#124;formId" or "__formData&#124;&#124;formId" in case of dynamic, 0xff* forms. `formId` is either hex number prefixed with `0x` either decimal number.
 Integer | number
 Real | number
