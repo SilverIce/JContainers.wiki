@@ -70,7 +70,10 @@ string name = JMap.getStr(data, "name")
 
 ### Path resolving
 
-This feature simplifies an access to values of nested objects via group of `solve*` and `solve*Setter` functions. Each function takes path specifier, which determines in which key to search for a value. For example:
+This feature simplifies an access to values of nested objects via group of `solve*` and `solve*Setter` functions. Each function takes path specifier, which determines in which key to search for a value. 
+Path is a set of joined path elements: `element1, element2, .. elementN` and each path element is either `[Index]`, `[formId]`, `[__formData|Plugin|formId"]` in case element accesses JArray, JFormMap or JIntMap or `.stringKey` in case element accesses JMap.
+
+For example:
 
 ```lua
 solveInt(objectA, ".keyA[4].keyB")
@@ -223,3 +226,4 @@ Typical usage may look like:
   JValue.evalLuaInt(obj, "return frostfall.countItemsLessAndGreaterThan(jobject, 60, -5)")
   string guid = JValue.evalLuaStr(0, "return frostfall.uuid()")
  ```
+
