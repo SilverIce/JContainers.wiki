@@ -51,7 +51,7 @@ JMap.setForm(playerData, "name", Game.GetPlayer().GetName())
 JMap.setInt(playerData, "level", Game.GetPlayer().GetLevel())
 JValue.writeToFile(playerData, JContainers.userDirectory() + "playerInfo.txt")
 ```
-we'll got a file at `MyGames/Skyrim/playerInfo.txt` containing following lines:
+we'll got a file at `MyGames/Skyrim/JCUser/playerInfo.txt` containing following lines:
 ```json
 {
     "actor": "__formData|Skyrim.esm|0x14",
