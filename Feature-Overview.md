@@ -73,10 +73,14 @@ string name = JMap.getStr(data, "name")
 This feature simplifies an access to values of nested objects via group of `solve*` and `solve*Setter` functions. Each function takes path specifier, which determines in which key to search for a value. 
 Path is a set of joined path elements: `element1, element2, .. elementN` and each path element is either `[Index]`, `[formId]`, `[__formData|Plugin|formId"]` in case element accesses JArray, JFormMap or JIntMap or `.stringKey` in case element accesses JMap.
 
-For example:
+For example, `solveInt` in code below:
 
 ```lua
 solveInt(objectA, ".keyA[4].keyB")
+-- and objectA may look like this:
+objectA = {
+  "keyA": [0,0,0,0,{"keyB": "anything"}]
+}
 ```
 retrieves a value which is associated with keyB of JMap, which located at 4-th index of JArray, which is associated with keyA of objectA-JMap. Huh.
 
@@ -100,47 +104,30 @@ JValue.solveIntSetter(info, ".numbers[0]", 10)
 
 ### Collection operators
 
->**Important**
-> Collection operators is deprecated feature and will be replaced with [Lua](JC.md#lua).
-> Avoid use of deprecate features!
+This feature allows apply function of two arguments cumulatively to the items of collection, from left to right, so as to reduce the collection to a single value.
 
-This feature allows executing functions on collection (container) elements. It's accessible via solve* functions.
-Syntax:
-
-* @function
-* @function.path.to.element
-* path.to.container@function
-* path.to.container@function.path.to.element
-
-path.to.container - the path to the collection you want to retrieve.
-
-function - the function that will be applied on each element of the collection. Currently these functions are implemented:
-
-* minNum, maxNum (search for min or max number, works with any number type (int or float))
-* minFlt, maxFlt - the same as above, but accepts float values only
-* minInt, maxInt - the same as above, but accepts integer values only
-
-path.to.element - the path to the element you want to retrieve.
-
-Examples (pseudo-code):
+For example:
 ```lua
 obj = [1,2,3,4,5,6]
+-- will return 6
+JValue.evalLuaFlt(obj, "return jc.accumulateValues(jobject, math.max)")
+-- returns 21
+JValua.evalLuaFlt(obj, "return jc.accumulateValues(jobject, function(a,b) return a + b end)")
 
-solveFlt(obj, "@maxNum") is 6
-solveFlt(obj, "@minNum") is 1
-
-obj = { "a": [1], "b": {"k": -100}, "c": [3], "d": {"k": 100}, "e": [5], "f": [6] }
-
-solveFlt(obj, "@maxNum.value[0]") is 6
-solveFlt(obj, "@minNum.value[0]") is 1
-solveFlt(obj, "@maxNum.value.k") is 100
-solveFlt(obj, "@minNum.value.k") is -100
+obj = [
+  {"magnitude": -9},
+  {"magnitude": 11},
+  {"magnitude": 3}
+]
+-- returns 11
+JValue.evalLuaFlt(obj, "return jc.accumulateValues(jobject, math.max, '.magnitude')")
 
 obj = {
-    "mapKey": { "a": [1], "b": {"k": -100}, "c": [3], "d": {"k": 100}, "e": [5], "f": [6] }
+  "a": 10,
+  "c": "x"
 }
-
-solveFlt(obj, ".mapKey@maxNum.value.k") is 100
+-- returns "ac" sting
+JValue.evalLuaString(obj, "return jc.accumulateKeys(jobject, function(a,b) return a .. b)")
 ```
 
 ### Key naming convention
@@ -226,4 +213,3 @@ Typical usage may look like:
   JValue.evalLuaInt(obj, "return frostfall.countItemsLessAndGreaterThan(jobject, 60, -5)")
   string guid = JValue.evalLuaStr(0, "return frostfall.uuid()")
  ```
-
