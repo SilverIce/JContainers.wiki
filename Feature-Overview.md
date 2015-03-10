@@ -111,7 +111,7 @@ For example:
 obj = [1,2,3,4,5,6]
 -- will return 6
 JValue.evalLuaFlt(obj, "return jc.accumulateValues(jobject, math.max)")
--- returns 21
+-- returns 21, summ
 JValua.evalLuaFlt(obj, "return jc.accumulateValues(jobject, function(a,b) return a + b end)")
 
 obj = [
@@ -119,15 +119,15 @@ obj = [
   {"magnitude": 11},
   {"magnitude": 3}
 ]
--- returns 11
+-- returns 11 - the maximum value
 JValue.evalLuaFlt(obj, "return jc.accumulateValues(jobject, math.max, '.magnitude')")
 
 obj = {
   "a": 10,
   "c": "x"
 }
--- returns "ac" sting
-JValue.evalLuaString(obj, "return jc.accumulateKeys(jobject, function(a,b) return a .. b)")
+-- concatenates keys - and returns "ac" sting
+JValue.evalLuaString(obj, "return jc.accumulateKeys(jobject, function(a,b) return a .. b end)")
 ```
 
 ### Key naming convention
