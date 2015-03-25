@@ -62,29 +62,44 @@ JValue.writeToFile(array, "array.txt")
 
 #### JDB
 
-Take it as a global entry point or database - you put information in it under a string key "yourKey", and then you can access to it from any script in the game. There is only one JDB in game, so each time you access it you access that one, single JDB. It is an **associative** container like JMap (it is, in fact, JMap internally), but the script interface is slightly different.
+Take it as a global entry point - you put information in it under a string key "yourKey", and then you can access to it from any script in the game. There is only one JDB in game, so each time you access it you access that one, single JDB. It is an **associative** container like JMap (it is, in fact, JMap internally), but the script interface is slightly different.
 
 Typical JDB usage would involve:
 
-1. Setup (during mod installation) where you specify `root key` name. In example below root key is `frostfall`.
+- Put the data into JDB using following JDB functions: `setObj`, `solve*Setter` functions
+- Read the data back using `solve*Getter` functions
 
- > **Important**
- >
- > Choose root name carefully to avoid clashes with rest of JDB root keys and with JFormDB storage names.
+Example of JDB structure filled by its users:
 
-2. Access data:
+JDB
 
-    ```lua
-    -- 1. Setup procedure
-    int frosfallData = JValue.readFromFile("frostfall_config.json")
-    JDB.setObj("frostfall", frosfallData)
+- mod-A-root-key
+ - any value
+ - any value
+- mod-B-root-key
+ - any value
 
-    -- 2. read/write data later in another script:
-    int lighttignMode = JDB.solveInt(".frostfall.campfileLightingMode")
-    JDB.solveIntSetter(".frostfall.campfileLightingMode", 1)
-    ```
+> **Important**
+>
+> Choose `root key` name carefully to avoid clashes with rest of JDB and JFormDB root keys , used by another mod authors.
 
+Examples:
 
+```lua
+ JDB.solveIntSetter(".vMYC.characterCount", 11, true)
+ int count = JDB.solveInt(".vMYC.characterCount")
+```
+
+```lua
+ int property potionsArray
+   int function get()
+     return JDB.solveObj(".SWPR.deadlyPotions")
+   endfunction
+   function set(int object)
+    JDB.solveObjSetter(".SWPR.deadlyPotions", object, true)
+   endfunction
+ endproperty
+```
 
 #### JFormDB
 
