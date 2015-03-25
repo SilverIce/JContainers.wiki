@@ -16,7 +16,7 @@ int array = JArray.object()
 int map = JMap.object()
 int anotherArray = JDB.solveObj(".myArray")
 ```
-Any function that returns an 'object' actually returns its **identifier**. An identifier is a unique number that ranges from 1 to 2^31. Each container is distinguished by this identifier.  It's almost the only way to interact with a container.
+Any function that returns an object actually returns its **identifier**. An identifier is a unique number that ranges from -2^31 to 2^31. Zero identifier points to a non-existing object. Each container is distinguished by this identifier. It's almost the only way to interact with a container. 
 
 Once created, you may put data in the array, the map:
 ```lua
@@ -66,7 +66,7 @@ Take it as a global entry point - you put information in it under a string key "
 
 Typical JDB usage would involve:
 
-- Put the data into JDB using following JDB functions: `setObj`, `solve*Setter` functions
+- Put a data into JDB using following JDB functions: `setObj`, `solve*Setter` functions
 - Read the data back using `solve*Getter` functions
 
 Example of JDB structure filled by its users:
