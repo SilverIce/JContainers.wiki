@@ -24,7 +24,7 @@ It's not obligation to use this functionality and some may not need it at all. T
 
  Use of pools helps avoid the issue.
 
-- A function gets called very often, creates buch of unused objects. Due to 10 sec lifetime guarantee applied to a newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JC by telling that the objects are not needed anymore (with `JValue.zeroLifetime` function):
+- A function gets called very often, creates plenty of unused objects. Due to 10 sec lifetime guarantee applied to newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JC, tell that the objects are not needed any more (with `JValue.zeroLifetime` function):
 
  ```lua
  int function getKeyIndex(int map, string key) global
@@ -37,7 +37,7 @@ It's not obligation to use this functionality and some may not need it at all. T
  endfunction
  ```
 
-- Either you intentionally do not want anyone to access your mod information, and avoid use of JDB or JFormDB (slight absurd as others still can access yours mod forms, properties, functions). Use case - [[More-Examples#followers-example]]
+- Either you intentionally do not want anyone to access your information, and are avoiding use of JDB or JFormDB (slight absurd as other mod authors still can gain an access to a forms via `Game.GetForm` function). Use case - [[More-Examples#followers-example]]
 
 #### The Main Part 
 
@@ -118,6 +118,10 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```
 
  A pool owns any number of objects to prevent their destruction for a short period of time.  Pools are handy for temporary objects when you need them to live for more than 10 seconds.  The `poolName` parameter is a unique string that identifies that pool.  You might use your mod's name. Internally pool is JArray - the function `addToPool` adds, retains an object and `cleanPool` clears the pool, releasing the objects that were in it.  
+
+ > **Important**
+ >
+ > Pools are global. Pools with equal names are actually the same pool.
 
  ```lua
  int tempMap = JValue.addToPool(JMap.object(), "uniquePoolName")
