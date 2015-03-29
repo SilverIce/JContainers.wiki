@@ -30,6 +30,7 @@ It's not obligation to use this functionality and some may not need it at all. T
  int function getKeyIndex(int map, string key) global
     -- initially `keysArray` array lifetime set to 10 sec 
     int keysArray = JMap.allKeys(map)
+    -- actually it's bad idea to deal with indexes since JMap is a tree, not an array data structure
     int index = JArray.findStr(keysArray, key)
     -- reduces `keysArray` lifetime to minimum
     JValue.zeroLifetime(keysArray)
