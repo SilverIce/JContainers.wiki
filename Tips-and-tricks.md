@@ -1,5 +1,5 @@
 - Use Sublime Text editor & [SublimePapyrus](https://github.com/Kapiainen/SublimePapyrus)
-- Prefix object's identifiers with `j` or any other keyword. Will help distinguish an object's identifier from a plain number
+- Prefix object's identifiers with `j` or any other keyword. This will help distinguish an object's identifier from a plain number
 - If possible, avoid construction of lots of temporary objects inside of a loop, try re-use. Example below creates 2000 of JArray instances, each instance will exist for ten seconds:
 
  ```lua
@@ -25,6 +25,8 @@
  JValue.writeToFile(backup, JContainers.usersDirectory() + "MyBackupFolder/backup.json")
  ```
  Do not mix constant data and user's data. Why:
- - You won't force a users to allow Skyrim write into the Data directory
- - Mod Organizer users are happy as they won't have to deal with their _overwrite-folder_ pollution 
+ - You won't force users to allow Skyrim write into the Data directory
+ - Mod Organizer users are happy as they won't have to deal with their _overwrite-folder_ pollution
+
+- JArray's index access is always faster than any of J*Map's key access.
  
