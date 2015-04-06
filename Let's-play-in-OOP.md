@@ -46,4 +46,18 @@ endfunction
 function setColor(int jpet, int icolor) global
   setInt(jpet, "color", icolor)
 endfunction
+
+Scriptname Owner Hidden
+
+import JMap
+
+int ownerWithPet(int jpet) global
+  int jo = object()
+  setObj(jo, "pet", jpet)
+  return jo
+endfunction
+
+int pet(int jo) global
+ return getObj(jo, "pet")
+endfunction
 ```
