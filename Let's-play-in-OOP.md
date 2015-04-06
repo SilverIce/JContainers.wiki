@@ -47,6 +47,8 @@ function setColor(int jpet, int icolor) global
   setInt(jpet, "color", icolor)
 endfunction
 
+;;;;;;;;;;;;;
+
 Scriptname Owner Hidden
 
 import JMap
