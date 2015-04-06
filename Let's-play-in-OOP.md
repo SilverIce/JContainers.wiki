@@ -1,17 +1,15 @@
-In OOP everything in an object or entity. But there is no way to create custom entity in Papyrus. How to outcome that?
-
-It's simpler to show it:
+OOP is a way of thinking in the Object Oriented Way, the way modelling to represent a your code as a set of entities, their behaviour, relationships. Though there is no way to create a custom entity in Papyrus, it's still possible to outcome that. It's simpler to show how:
 
 ```Papyrus
 Scriptname Pet Hidden
 
 import JMap
 
-int function petWithNameAge(string sname, int iage) global
+int function petWithNameAge(string sname, int iage, string stype) global
   int jpet = object()
   setName(jpet, sname)
   setInt(jpet, "age", iage)
-  setType(jpet, "Pet")
+  setType(jpet, stype)
   return jpet
 endfuction
 
@@ -23,12 +21,8 @@ function setName(int jpet, string sname) global
   setStr(jpet, "name", sname)
 endfunction
 
-function setType(int jpet, string stype) global
-  setStr(jpet, "type", stype)
-endfunction
-
 string type(int jpet) global
-  setStr(jpet, "type", stype)
+  return getStr(jpet, "type")
 endfunction
 
 ;;;;;;;;
@@ -39,17 +33,17 @@ import JMap
 import Pet
 
 int function wolfWithNameAgeColor(string sname, int iage, int icolor) global
-  int jpet = petWithNameAge(sname, iage)
+  int jpet = petWithNameAge(sname, iage, "Wolf")
   setType(jpet, "Wolf")
   setColor(jpet, icolor)
   return jpet
 endfuction
 
-int functioncolor(int jpet) global
+int function color(int jpet) global
   return getInt(jpet, "color")
 endfunction
 
-string function setColor(int jpet, int icolor) global
+function setColor(int jpet, int icolor) global
   setInt(jpet, "color", icolor)
 endfunction
 ```
