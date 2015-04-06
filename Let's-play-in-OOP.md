@@ -1,4 +1,4 @@
-OOP is a way of thinking in the Object Oriented Way, the way modelling to represent a your code as a set of entities, their behaviour, relationships. Though there is no way to create a custom entity in Papyrus, it's still possible to outcome that. It's simpler to show how:
+OOP is a way of thinking in the Object Oriented Way, the way of modelling to represent your code as a set of entities, their behaviour, relationships. Though there is no way to create a custom entity in Papyrus, it's still possible to outcome that. It's simpler to show how:
 
 ```Papyrus
 Scriptname Pet Hidden
