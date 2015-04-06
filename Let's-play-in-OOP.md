@@ -3,6 +3,7 @@ OOP is a way of thinking in the Object Oriented Way, the way of modelling to rep
 ```Papyrus
 Scriptname Pet Hidden
 
+import tt
 import JMap
 
 int function petWithNameAge(string sname, int iage, string stype) global
