@@ -69,15 +69,17 @@ Typical JDB usage would involve:
 - Put a data into JDB using following JDB functions: `setObj`, `solve*Setter` functions
 - Read the data back using `solve*Getter` functions
 
-Example of JDB structure filled by its users:
+Example of a JDB filled by its users:
 
-JDB
-
-- mod-A-root-key
- - any value
- - any value
-- mod-B-root-key
- - any value
+```json
+{
+  "vMYC": {
+    "characterCount": 11,
+    "some-array": []
+  },
+  "SWPR": [],
+}
+```
 
 > **Important**
 >
