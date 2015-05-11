@@ -118,11 +118,11 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  function cleanPool(string poolName) global native
  ```
 
- A `Pool` is a timer-saver functionality, a container. Pools are handy when you need to retain (and then release) some big group of objects without having to release all the objects manually. The `poolName` parameter is a unique string that identifies that pool. Internally the `Pool` is `JArray` - the function `addToPool` adds an object into underlying array, retains it and `cleanPool` clears the array, releasing its objects.  
+ A `Pool` is a timer-saver functionality, a container. Pools are handy when you need to retain (and then release) some big group of objects without having to release all the objects manually. The `poolName` parameter is a unique string that identifies that pool. Internally the `Pool` is `JArray` - the function `addToPool` adds the `object` parameter into underlying array, retains the object. `cleanPool` clears the array, releasing its contents.  
 
  > **Important**
  >
- > Pools are global. Pools with equal names are actually the same pool. Thus 
+ > Pools are global. Pools with equal names are actually the same pool. 
 
  ```lua
  int tempMap = JValue.addToPool(JMap.object(), "uniquePoolName")
