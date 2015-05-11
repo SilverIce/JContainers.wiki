@@ -118,14 +118,27 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  function cleanPool(string poolName) global native
  ```
 
- A pool owns any number of objects to prevent their destruction for a short period of time.  Pools are handy for temporary objects when you need them to live for more than 10 seconds.  The `poolName` parameter is a unique string that identifies that pool.  You might use your mod's name. Internally pool is JArray - the function `addToPool` adds, retains an object and `cleanPool` clears the pool, releasing the objects that were in it.  
+ A `Pool` is a timer-saver functionality, a container. Pools are handy when you need to retain (and then release) some big group of objects without having to release all the objects manually. The `poolName` parameter is a unique string that identifies that pool. Internally the `Pool` is `JArray` - the function `addToPool` adds an object into underlying array, retains it and `cleanPool` clears the array, releasing its objects.  
 
  > **Important**
  >
- > Pools are global. Pools with equal names are actually the same pool.
+ > Pools are global. Pools with equal names are actually the same pool. Thus 
 
  ```lua
  int tempMap = JValue.addToPool(JMap.object(), "uniquePoolName")
- -- anywhere later:
+ int tempArray = JValue.addToPool(JValue.readFromFile("array.json"), "uniquePoolName")
+ -- in any function later:
  JValue.cleanPool("uniquePoolName")
+ ```
+ Hand-made Pool could look like this:
+ ```lua
+ int pool = JArray.object()
+ JDB.setObj("myPool", pool)
+
+ int tempMap = JMap.object()
+ JArray.addObj(pool, tempMap)
+ int tempArray = JValue.addToPool(JValue.readFromFile("array.json"), "uniquePoolName")
+ JArray.addObj(pool, tempArray)
+ -- in any function later:
+ JDB.setObj("myPool", 0)
  ```
