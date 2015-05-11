@@ -133,10 +133,10 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  Hand-made Pool could look like this:
  ```lua
  
- int pool = JDB.solveObj(".myPool")
+ int pool = JDB.solveObj(".pools.myPool")
  if !pool
    pool = JArray.object()
-   JDB.setObj("myPool", pool)
+   JDB.solveObjSetter(".pools.myPool", pool, true)
  endif
 
  int tempMap = JMap.object()
@@ -144,5 +144,5 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  int tempArray = JValue.readFromFile("array.json")
  JArray.addObj(pool, tempArray)
  -- in any function later:
- JDB.setObj("myPool", 0)
+ JDB.solveObjSetter(".pools.myPool", 0)
  ```
