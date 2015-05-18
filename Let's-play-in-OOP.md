@@ -63,3 +63,12 @@ int function pet(int jo) global
  return getObj(jo, "pet")
 endfunction
 ```
+The example above is useless due to existence of Aliases, but not as useless in case of other, more abstract entities (like a Color).
+The entities are: Owner, Wolf. Owner owns a Pet:
+
+```Papyrus
+int wlf = Wolf.createWithNameAgeColor("Akella", 4, 0x12456)
+int ownr = Owner.create()
+
+Owner.ownPet(ownr, wlf)
+```
