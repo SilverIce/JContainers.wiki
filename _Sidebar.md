@@ -7,6 +7,6 @@
   * [[Lifetime Management]]
   * [[Tips and tricks]]
 
-**Examples**
+**Tutorials**
   * [[More Examples]]
   * [[Let's play in OOP]]
