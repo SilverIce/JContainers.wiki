@@ -22,7 +22,7 @@ It's not obligation to use this functionality and some may not need it at all. T
  endfunction
  ```
 
- Use of retain-release technique (or pools) helps avoid the issue.
+ Use of retain-release technique (or pools) helps avoid the issue. Note, that in most cases you don't have to retain the objects inside the `o` array.
 
 - A function gets called very often, creates plenty of unused objects. Due to 10 sec lifetime guarantee applied to newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JC, tell that the objects are not needed any more (with `JValue.zeroLifetime` function):
 
@@ -37,13 +37,13 @@ It's not obligation to use this functionality and some may not need it at all. T
  endfunction
  ```
 
-- Either you intentionally do not want anyone to access your information, and are avoiding use of JDB or JFormDB (slight absurd as other mod authors still can gain an access to a forms via `Game.GetForm` function). Use case - [[More-Examples#followers-example]]
+- Either you intentionally do not want anyone to access your information, and are avoiding use of JDB or JFormDB (slight absurd as other mod authors still able to access to forms via `Game.GetForm` function). Use case - [[More-Examples#followers-example]]
 
 #### The Main Part 
 
 Each time a script creates a new string or Papyrus array, Skyrim engine allocates memory and automatically frees it when nothing is using that string or array anymore. JC is an 'alien', not a native part of the engine, so the engine knows nothing about an objects created by JC and can not manage their lifetime and memory.
 
-The lifetime management model is based on object ownership. Any container object may have one or more owners. As long as an object has at least one owner, it continues to exist. If an object has no owners it gets destroyed.
+The lifetime management model is based on object ownership. Any container object may have zero, one or more owners. As long as an object has at least one owner, it continues to exist. If an object has no owners it gets destroyed.
 
 Objects' lifetimes are managed by calling following functions, all of them are declared in `JValue` script:
 
