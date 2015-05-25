@@ -74,7 +74,7 @@ function releaseObjectsWithTag(string tag)
     
  > **Important**
  >
- > `JValue.releaseObjectsWithTag` complements all `retain` calls with `release` that were ever made to all objects with given tag.
+ > `JValue.releaseObjectsWithTag` complements all `retain` calls with `release` that were ever made to all objects with given tag. Field of use of the function is mostly maintenance as the function can be slow - the functions iterates through all object, releases the ones with matching tag.
 
 - `JValue.releaseAndRetain` function:
 
