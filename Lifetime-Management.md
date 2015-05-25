@@ -22,7 +22,7 @@ It's not obligation to use this functionality and some may not need it at all. T
  endfunction
  ```
 
- Use of retain-release technique (or pools) helps avoid the issue. Note, that in most cases you don't have to retain the objects inside the `o` array.
+ Use of retain-release technique (or pools) helps avoid the issue.
 
 - A function gets called very often, creates plenty of unused objects. Due to 10 sec lifetime guarantee applied to newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JC, tell that the objects are not needed any more (with `JValue.zeroLifetime` function):
 
