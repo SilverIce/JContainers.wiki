@@ -6,7 +6,7 @@ It's not obligation to use this functionality and some may not need it at all. T
 
 #### Use-cases. Why you _may_ need to use and understand lifetime management functionality
 
-- A function execution takes too much time. Thus an object created in the beginning of the function execution have a big chance to be destroyed before the function returns:
+- A function execution takes too much time. Thus an object created in the beginning of the function execution have high chance of being destroyed before the function execution will complete:
 
  ```lua
  int function myFunc(Actor[] actors)
@@ -22,7 +22,7 @@ It's not obligation to use this functionality and some may not need it at all. T
  endfunction
  ```
 
- Use of pools helps avoid the issue.
+ Use of retain-release technique (or pools) helps avoid the issue.
 
 - A function gets called very often, creates plenty of unused objects. Due to 10 sec lifetime guarantee applied to newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JC, tell that the objects are not needed any more (with `JValue.zeroLifetime` function):
 
@@ -30,7 +30,6 @@ It's not obligation to use this functionality and some may not need it at all. T
  int function getKeyIndex(int map, string key) global
     -- initially `keysArray` array lifetime set to 10 sec 
     int keysArray = JMap.allKeys(map)
-    -- actually it's bad idea to deal with indexes since JMap is a tree, not an array data structure
     int index = JArray.findStr(keysArray, key)
     -- reduces `keysArray` lifetime to minimum
     JValue.zeroLifetime(keysArray)
@@ -66,7 +65,7 @@ function releaseObjectsWithTag(string tag)
 
  > **Important**
  >
- > The caller of `JValue.retain` is responsible for releasing an object. Not released object will remain in save file forever. The worst thing is that such object may contain lot of another objects and these objects may also contain objects, thus whole graph of objects will hang in a memory and a save file.
+ > The caller of `JValue.retain` is responsible for releasing an object. Not released object will remain in save file forever. The worst thing is that such object may contain lot of another objects and the objects may also contain objects, thus whole graph of objects will hang in a memory and a save file.
 
  Illustration of reference counting:
  ![Illustration](https://camo.githubusercontent.com/bb8bc23e85d9308339679f27eab42de28acc192d/68747470733a2f2f6c68342e676f6f676c6575736572636f6e74656e742e636f6d2f2d3151374b2d3376543645382f55314b6b4b585641654f492f41414141414141414143452f4f6965662d3439474b59732f73302f6a636f6e7461696e657273253235323532302d25323532353230726561646d65253235323532302d2532353235323074656d702e706e67)
