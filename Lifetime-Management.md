@@ -37,7 +37,7 @@ It's not obligation to use this functionality and some may not need it at all. T
  endfunction
  ```
 
-- Either you intentionally do not want anyone to access your information, and are avoiding use of JDB or JFormDB (slight absurd as other mod authors still able to access to forms via `Game.GetForm` function). Use case - [[More-Examples#followers-example]]
+- Either you intentionally do not want anyone to access your information, and are avoiding use of JDB or JFormDB (slight absurd as other mod authors still able to access to forms via `Game.GetForm` function). Use case - [[Usage-Examples#followers-example]]
 
 #### The Main Part 
 
