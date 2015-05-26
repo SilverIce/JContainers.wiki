@@ -1,5 +1,4 @@
 * [[Home]]
-* [[Getting Started]]
 
 **Overview**
   * [[Papyrus API]]
@@ -8,5 +7,6 @@
   * [[Tips and tricks]]
 
 **Tutorials**
-  * [[More Examples]]
+  * [[Getting Started]]
+  * [[Usage Examples]]
   * [[Let's play in OOP]]
