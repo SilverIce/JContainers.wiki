@@ -1,6 +1,6 @@
 #### Intro
 
-Lifetime management functionality allows you change the way JC manages object's lifetime. By default, for the purposes of cleaning garbage (and to prevent a safe file pollution), an object which is not referenced directly or indirectly by JDB or JFormDB gets destroyed after ~10 seconds.
+Lifetime management functionality allows you change the way JC manages object's lifetime. By default, for the purposes of cleaning garbage (and to prevent a save file pollution), an object which is not referenced directly or indirectly by JDB or JFormDB gets destroyed after ~10 seconds.
 
 It's not obligation to use this functionality and some may not need it at all. The functionality requires an understanding of how lifetime management model works so that you don't fill up memory and a save file with a bunch of unused objects.
 
@@ -61,11 +61,11 @@ function releaseObjectsWithTag(string tag)
  - A newly created object (for instance the object created with `object`, `objectWith*`, `all/Keys/Values` or `readFromFile` functions) gets returned to Papyrus.
  - An object A has no owners except another object B. When B gets destroyed, A gets released, A's reference count reaches zero, A's lifetime gets prolonged.
 
- JC stops temporarily own an object if a user invokes `JValue.release` or `JValue.releaseAndRetain` on that object as a user explicitly tells that the object is not needed anymore.
+ JC stops temporarily own an object if a user invokes `JValue.release` or `JValue.releaseAndRetain` on that object - in this way a user explicitly tells that the object is not needed anymore.
 
  > **Important**
  >
- > The caller of `JValue.retain` is responsible for releasing an object. Not released object will remain in save file forever. The worst thing is that such object may contain lot of another objects and the objects may also contain objects, thus whole graph of objects will hang in a memory and a save file.
+ > The caller of `JValue.retain` is responsible for releasing an object. Not released object will remain in save file forever. The worst thing is that such object may contain lot of another objects and the objects may also contain objects, thus whole graph of objects will hang in a memory and in a save file.
 
  Illustration of reference counting:
  ![Illustration](https://camo.githubusercontent.com/bb8bc23e85d9308339679f27eab42de28acc192d/68747470733a2f2f6c68342e676f6f676c6575736572636f6e74656e742e636f6d2f2d3151374b2d3376543645382f55314b6b4b585641654f492f41414141414141414143452f4f6965662d3439474b59732f73302f6a636f6e7461696e657273253235323532302d25323532353230726561646d65253235323532302d2532353235323074656d702e706e67)
@@ -74,7 +74,7 @@ function releaseObjectsWithTag(string tag)
     
  > **Important**
  >
- > `JValue.releaseObjectsWithTag` complements all `retain` calls with `release` that were ever made to all objects with given tag. Field of use of the function is mostly maintenance as the function can be slow - the functions iterates through all object, releases the ones with matching tag.
+ > `JValue.releaseObjectsWithTag` complements all `retain` calls with `release` that were ever made to all objects with given tag. Field of use of the function is mostly maintenance as the function can be slow - the function iterates overs all objects, releases the ones with matching tag.
 
 - `JValue.releaseAndRetain` function:
 
@@ -88,7 +88,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  self.followers = JArray.object()
  -- release object
  self.followers = 0
- -- or replace with another
+ -- or replace with another array
  self.followers = JArray.object()
 
  int property followers hidden
@@ -108,7 +108,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```lua
  int function zeroLifetime(int object)
  ```
- Use case described above. As `JValue.release` function, it tells JC to stop temporarily own an object, returns the object. It does not releases an object.
+ Use case described above. If JC temporarily owns an object - the function reduces the object's lifetime to a minimum, returns the object. The function does not release the object.
 
 - Pools: 
 
