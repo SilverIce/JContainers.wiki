@@ -134,4 +134,4 @@ The example above shows only the basic usage and does not cover all the features
 
 - [[Papyrus API]]
 - [[Feature Overview]]
-- [[More Examples]]
+- [[Usage Examples]]
