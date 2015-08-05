@@ -1,10 +1,9 @@
 * [[Home]]
-
-**Overview**
-  * [[Papyrus API]]
-  * [[Feature Overview]]
-  * [[Lifetime Management]]
-  * [[Tips and tricks]]
+* [[Papyrus API]]
+* [[Feature Overview]]
+* [[Lifetime Management]]
+* [[Tips and tricks]]
+* [[Known Pitfalls]]
 
 **Tutorials**
   * [[Getting Started]]
