@@ -6,7 +6,7 @@ Skyrim strings are case-insensitive. Skyrim VM reuses (interns) equal strings. T
 
 #### String encoding
 
-The only encoding supported by JContainers is UTF-8 and ofc. ASCII as it's subset of UTF-8. Be careful when processing any western, asian strings, as default `String` processing script assumes it works with ACII strings, where single byte represents single character, which is not always the case for UTF-8 encoded string. You'd better use some UTF-8 string processing library.
+The only encoding supported by JContainers is UTF-8 and ofc. ASCII as it's subset of UTF-8. The only encoding supported by Papyrus is ASCII. Be careful when processing a string containing any western, asian characters, as default `String` processing script assumes it works with ASCII strings, where single byte represents single character, which is not always the case for UTF-8 encoded string. You'd better use some UTF-8 string processing library.
 
 #### Dynamic forms
 
