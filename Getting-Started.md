@@ -132,6 +132,9 @@ endfunction
 
 The example above shows only the basic usage and does not cover all the features. Where you can go from here:
 
-- [[Papyrus API]]
+- [[Papyrus API Overview]]
 - [[Feature Overview]]
+- [[Lifetime Management]]
 - [[Usage Examples]]
+
+Also checkout right bar for complete list of entries
