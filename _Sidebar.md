@@ -1,5 +1,5 @@
 * [[Home]]
-* [[Papyrus API]]
+* [[Papyrus API Overview]]
 * [[Feature Overview]]
 * [[Lifetime Management]]
 * [[Tips and tricks]]
