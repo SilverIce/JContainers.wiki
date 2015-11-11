@@ -121,7 +121,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
 
  > **Important**
  >
- > Pools are global. Pools with equal names are actually the same pool. 
+ > Pools are global, so choose pool name wisely. Pools with equal names are actually the same pool. It seems that Pool is the less obvious feature of JContainers.
 
  ```lua
  int tempMap = JValue.addToPool(JMap.object(), "uniquePoolName")
@@ -132,11 +132,14 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  Hand-made Pool could look like this:
  ```lua
  
- int pool = JDB.solveObj(".pools.myPool")
- if !pool
-   pool = JArray.object()
-   JDB.solveObjSetter(".pools.myPool", pool, true)
- endif
+ function int addToPool(int obj) global
+   int pool = JDB.solveObj(".pools.myPool")
+   if !pool
+     pool = JArray.object()
+     JDB.solveObjSetter(".pools.myPool", pool, true)
+   endif
+   JArray.addObj(pool, tempMap)
+ endfunction
 
  int tempMap = JMap.object()
  JArray.addObj(pool, tempMap)
