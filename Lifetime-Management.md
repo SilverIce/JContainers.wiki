@@ -56,12 +56,10 @@ function releaseObjectsWithTag(string tag)
  ```
  JContainers uses simple owner counting (reference counting). Each object has a counter.  When an object gets inserted into another container or `JValue.retain` is called on that object, the object's counter increases by 1. When the object gets removed from a container or released via `JValue.release`, the reference counter decreases by 1.
 
- JC temporarily (for ~10 sec) `prolongs lifetime`, i.e. owns an object, preventing the object destruction, in the following cases:
+ JContainers temporarily (for ~10 sec) `prolongs lifetime`, i.e. owns an object, preventing the object destruction, in the following cases:
 
- - A newly created object (for instance the object created with `object`, `objectWith*`, `all/Keys/Values` or `readFromFile` functions) gets returned to Papyrus.
+ - Newly created object (for instance the object created with `object`, `objectWith*`, `all/Keys/Values` or `readFromFile` functions) gets returned into Papyrus.
  - An object A has no owners except another object B. When B gets destroyed, A gets released, A's reference count reaches zero, A's lifetime gets prolonged.
-
- JC stops temporarily own an object if a user invokes `JValue.release` or `JValue.releaseAndRetain` on that object - in this way a user explicitly tells that the object is not needed anymore.
 
  > **Important**
  >
@@ -108,7 +106,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```lua
  int function zeroLifetime(int object)
  ```
- Use case described above. If JC temporarily owns an object - the function reduces the object's lifetime to a minimum, returns the object. The function does not release the object.
+ Use case described above (see Use Cases). If nothing retains or contains an object - the function minimizes object's lifetime, returns the object. The function does not release the object.
 
 - Pools: 
 
@@ -131,20 +129,17 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```
  Hand-made Pool could look like this:
  ```lua
- 
- function int addToPool(int obj) global
-   int pool = JDB.solveObj(".pools.myPool")
-   if !pool
-     pool = JArray.object()
-     JDB.solveObjSetter(".pools.myPool", pool, true)
-   endif
-   JArray.addObj(pool, tempMap)
- endfunction
+function int addToPool(string poolName, int obj) global
+  int pool = JDB.solveObj(".pools."+poolName)
+  if !pool
+    pool = JArray.object()
+    JDB.solveObjSetter(".pools."+poolName, pool, true)
+  endif
+  JArray.addObj(pool, obj)
+  return obj
+endfunction
 
- int tempMap = JMap.object()
- JArray.addObj(pool, tempMap)
- int tempArray = JValue.readFromFile("array.json")
- JArray.addObj(pool, tempArray)
- -- in any function later:
- JDB.solveObjSetter(".pools.myPool", 0)
+function cleanPool(string poolName) global
+  JMap.removeKey(JDB.solveObj(".pools"), poolName)
+endfunction
  ```
