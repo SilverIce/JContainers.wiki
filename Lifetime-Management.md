@@ -2,7 +2,7 @@
 
 Lifetime management functionality allows you change the way JC manages object's lifetime. By default, for the purposes of cleaning garbage (and to prevent a save file pollution), an object which is not referenced directly or indirectly by JDB or JFormDB gets destroyed after ~10 seconds.
 
-It's not obligation to use this functionality and some may not need it at all. The functionality requires an understanding of how lifetime management model works so that you don't fill up memory and a save file with a bunch of unused objects.
+It's not obligation to use this functionality. The functionality requires an understanding of how lifetime management model works so that you don't fill up memory and a save file with a bunch of unused objects.
 
 #### Use-cases. Why you _may_ need to use and understand lifetime management functionality
 
@@ -37,11 +37,9 @@ It's not obligation to use this functionality and some may not need it at all. T
  endfunction
  ```
 
-- Either you intentionally do not want anyone to access your information, and are avoiding use of JDB or JFormDB (slight absurd as other mod authors still able to access to forms via `Game.GetForm` function). Use case - [[Usage-Examples#followers-example]]
-
 #### The Main Part 
 
-Each time a script creates a new string or Papyrus array, Skyrim engine allocates memory and automatically frees it when nothing is using that string or array anymore. JC is an 'alien', not a native part of the engine, so the engine knows nothing about an objects created by JC and can not manage their lifetime and memory.
+Each time a script creates a new string or Papyrus array, Papyrus engine allocates memory and automatically frees it when nothing using that string or array anymore. JContainers is an 'alien', not a native part of the engine, so the engine knows nothing about an objects created by JContainers and can not manage their lifetime and memory.
 
 The lifetime management model is based on object ownership. Any container object may have zero, one or more owners. As long as an object has at least one owner, it continues to exist. If an object has no owners it gets destroyed.
 
@@ -84,9 +82,9 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```lua
  -- create and retain an object
  self.followers = JArray.object()
- -- release object
+ -- release the object
  self.followers = 0
- -- or replace with another array
+ -- or replace it with another array
  self.followers = JArray.object()
 
  int property followers hidden
@@ -119,7 +117,8 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
 
  > **Important**
  >
- > Pools are global, so choose pool name wisely. Pools with equal names are actually the same pool. It seems that Pool is the less obvious feature of JContainers.
+ > Pools are global, so choose pool name wisely. Pools with equal names are actually the same pool.
+ > I would not recommend to use pools in global functions - global functions are re-entrant, e.g. you can have 20 threads executing the same function, and the threads will share the same pool. v4.0 will have no pools, probably
 
  ```lua
  int tempMap = JValue.addToPool(JMap.object(), "uniquePoolName")
