@@ -135,9 +135,17 @@ Once a value gets assigned via `JFormDB.set*(formKey, ".formStorageName.valueKey
 Slightly more advanced usage:
 
 ```lua
+Form me = akActor
+
 -- Will destroy everything associated with 'me' form in "yourModFormStorage" storage
 JFormDB.setEntry("yourModFormStorage", me, 0)
  
 -- Custom entry type
 JFormDB.setEntry("yourModFormStorage", me, JArray.object())
+
+-- Dump your form-map storage
+JValue.writeToFile(JDB.solveObj(".yourModFormStorage"), "file.json")
+
+-- Dump individual entry
+JValue.writeToFile(JFormDB.findEntry("yourModFormStorage", me), "tototo.json")
 ```
