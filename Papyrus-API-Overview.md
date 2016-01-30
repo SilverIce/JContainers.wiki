@@ -62,35 +62,43 @@ JValue.writeToFile(array, "array.txt")
 
 #### JDB
 
-Take it as a global entry point - you put information in it under a string key "yourKey", and then you can access to it from any script in the game. There is only one JDB in game, so each time you access it you access that one, single JDB. It is an **associative** container like JMap (it is, in fact, JMap internally), but the script interface is slightly different.
+This is a global entry point, single, global instance of JMap container - you can put information in it under a string key "yourKey", and then you can access to it from any script in the game. There is only one JDB, so each time you access it you access that one, single JDB. It is an **associative** container like JMap (it is, in fact, JMap internally), but the script interface looks slightly different.
 
 Typical JDB usage would involve:
 
 - Put a data into JDB using following JDB functions: `setObj`, `solve*Setter` functions
 - Read the data back using `solve*Getter` functions
 
-Example of a JDB filled by its users:
+```lua
+ JDB.solveIntSetter(".vMYC.characterCount", 11, true)
+ JDB.solveObjSetter(".vMYC.characters", JArray.object(), true)
+ int count = JDB.solveInt(".vMYC.characterCount")
+ 
+ int jcharacters = JDB.solveObj(".vMYC.characters")
+ JArray.addStr(jcharacters, "Jack")
+ -- firstName is "Jack"
+ string firstname = JDB.solveStr(".vMYC.characters[0]")
+```
+
+As you noticed, path-string always looks like `.rootKey.restOfPath` and may also contain `[N]` elements. See `Path Resolving` for more string-path info.
+After the code above will be executed, JDB structure will look like this:
 
 ```json
 {
   "vMYC": {
     "characterCount": 11,
-    "some-array": []
-  },
-  "SWPR": [],
+    "characters": ["Jack"]
+  }
 }
 ```
 
+This is desired structure for any mod, it's best to keep your data inside single namespace (e.g. `vMYC`).
+
 > **Important**
 >
-> Choose `root key` name carefully to avoid clashes with rest of JDB and JFormDB root keys , used by another mod authors.
+> Root key name (namespace) should be unique, so it won't conflict with the rest of JDB root keys, used by other modders. 
 
 Examples:
-
-```lua
- JDB.solveIntSetter(".vMYC.characterCount", 11, true)
- int count = JDB.solveInt(".vMYC.characterCount")
-```
 
 ```lua
  int property potionsArray
@@ -109,28 +117,32 @@ Provides a convenient way to associate values with a form. You may find it looki
 To store or retrieve value form-key and string path must be passed:
 
 ```lua
--- store...
+-- store values
 form me = GetTargetActor()
 JFormDB.setFlt(me, ".yourModFormStorage.valueKey", 10)
 JFormDB.setStr(me, ".yourModFormStorage.anotherValueKey", "name")
+JFormDB.solveStrSetter(me, ".yourModFormStorage.parentKey.name", me.GetName(), True)
+JFormDB.solveFormSetter(me, ".yourModFormStorage.parentKey.me", me, True)
 -- and retrieve values
 float value = JFormDB.getFlt(me, ".yourModFormStorage.valueKey")
 ```
 
-String path must always consist of two parts: `formStorageName` and `valueKey`
+String path must always consist of two parts: `formStorageName` and `valueKey`, e.g. `.formStorageName.valueKey`.
 
-`valueKey` is a key used to retrieve value or create {valueKey, value} association for a form.
+`valueKey` is a key used to retrieve value or create (valueKey, value) pair for a form.
 
-`formStorageName` is a JFormMap containing {formKey, {valueKey, value}} associations.
-It was added to avoid possible collisions: one mod may occasionally override value written by another mod if I'd allowed simple paths without storage name part. The fact that it is a separate storage makes it possible to access that storage, delete it without any risk to delete another mod data:
+> **Important**
+>
+> Form storage name should be unique, so it won't conflict with the rest of JDB and JFormDB keys, used by other modders. 
+
+Form storage name is a JFormMap containing {formKey, {valueKey, value}} associations. It was added to avoid possible collisions: one mod may occasionally override value written by another mod if I'd allowed simple paths without storage name part. The fact that it is a separate storage makes it possible to access that storage, delete it without any risk to delete another mod's data:
 
 ```lua
+-- formStorageName is JFormMap
+int storage = JDB.solveObj(".formStorageName")
 -- Will destroy everything "yourModFormStorage" contains
 JDB.setObj("formStorageName", 0)
 ```
-
-How any `set*` function works internally:
-Once a value gets assigned via `JFormDB.set*(formKey, ".formStorageName.valueKey", value)`, JFormDB looks for `formStorageName` in the JDB (or creates it if it isn't found) and then looks for the JMap entry associated with the form key (or it creates an entry if none is found) and then creates a {valueKey, value} pair.
 
 Slightly more advanced usage:
 
@@ -145,7 +157,10 @@ JFormDB.setEntry("yourModFormStorage", me, JArray.object())
 
 -- Dump your form-map storage
 JValue.writeToFile(JDB.solveObj(".yourModFormStorage"), "file.json")
+-- Read it back
+JDB.solveObjSetter(".yourModFormStorage", JValue.readFromFile("file.json"), true)
 
 -- Dump individual entry
 JValue.writeToFile(JFormDB.findEntry("yourModFormStorage", me), "tototo.json")
 ```
+
