@@ -133,7 +133,7 @@ String path must always consist of two parts: `formStorageName` and `valueKey`, 
 
 > **Important**
 >
-> Form storage name should be unique, so it won't conflict with the rest of JDB and JFormDB keys, used by other modders. 
+> Form storage name should be unique, so it won't conflict with the rest of JDB root keys and JFormDB storage names, used by other modders. 
 
 Form storage name is a JFormMap containing {formKey, {valueKey, value}} associations. It was added to avoid possible collisions: one mod may occasionally override value written by another mod if I'd allowed simple paths without storage name part. The fact that it is a separate storage makes it possible to access that storage, delete it without any risk to delete another mod's data:
 
