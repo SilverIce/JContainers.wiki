@@ -12,4 +12,4 @@ The only encoding supported by JContainers is UTF-8 and ofc. ASCII as it's subse
 
 There are static and dynamic forms in Skyrim. The first ones are persistent (any Creation Kit entry, like Quest, unique NPC and etc. is static, persistent form) and the last ones can be deleted any time. Skyrim reuses dynamic form identifiers. So, one day 0xffabcde0 may point to dynamically spawned bear in some cave and later it will point to a guard in the city.
 
-Be careful when dealing with stored dynamic forms. That one is JContainers flaw, which can be eliminated in next versions.
+v3.3 implements form observing.
