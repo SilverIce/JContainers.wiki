@@ -7,6 +7,10 @@ JC API declared by the following scripts:
 - Global containers - `JDB`, `JFormDB`. Unlike instanceable containers, there is only one instance of JDB, JFormDB, and you don't have to create them
 - Utility, JC installation validation - `JContainers`
 
+#### Persistence
+
+Keep in mind that everything you operate on in JContainers is persistent, and being stored in SKSE co-save file. How JContainers detects garbage? See [[Lifetime Management]]
+
 #### Instanceable containers
 
 To use any instanceable object, you must first create (instantiate) it with the `object` function or retrieve it from somewhere:
