@@ -37,7 +37,7 @@ Ordered collection (array) of values. It is dynamically resizeable, and can stor
 
 #### JMap, JFormMap and JIntMap
 
-All of them are **associative** containers (sets of unique keys and values where each key associated with one **value**). Each key must be unique within a given container. In a JMap, a key is a string, while a JFormMap key is a form (a form is any actor, item, quest, spell - almost everything in Skyrim). In a JIntMap key is, obviously, an integer value.
+All of them are **associative** containers (sets of unique keys and values where each key associated with one value). Each key must be unique within a given container. In a JMap, a key is a string, while a JFormMap key is a form (a form is any actor, item, quest, spell - almost everything in Skyrim). In a JIntMap key is, obviously, an integer value.
 
 ```lua
 int map = JMap.object()
@@ -62,12 +62,12 @@ JValue.writeToFile(array, "array.txt")
 
 #### JDB
 
-This is a global entry point, single, global instance of JMap container - you can put information in it under a string key "yourKey", and then you can access to it from any script in the game. There is only one JDB, so each time you access it you access that one, single JDB. It is an **associative** container like JMap (it is, in fact, JMap internally), but the script interface looks slightly different.
+This is a global entry point, single, global instance of JMap container - you can put information in it under a string key "yourKey", and then you can access to it from any script in the game. There is only one JDB in game, so each time you access it you access that one, single JDB. It is an **associative** container like JMap (it is, in fact, JMap internally), but the script interface looks slightly different.
 
 Typical JDB usage would involve:
 
 - Put a data into JDB using following JDB functions: `setObj`, `solve*Setter` functions
-- Read the data back using `solve*Getter` functions
+- Read the data back using `solve*` functions
 
 ```lua
  JDB.solveIntSetter(".vMYC.characterCount", 11, true)
@@ -138,10 +138,13 @@ String path must always consist of two parts: `formStorageName` and `valueKey`, 
 Form storage name is a JFormMap containing {formKey, {valueKey, value}} associations. It was added to avoid possible collisions: one mod may occasionally override value written by another mod if I'd allowed simple paths without storage name part. The fact that it is a separate storage makes it possible to access that storage, delete it without any risk to delete another mod's data:
 
 ```lua
--- formStorageName is JFormMap
-int storage = JDB.solveObj(".formStorageName")
--- Will destroy everything "yourModFormStorage" contains
+-- @jstorage is JFormMap container
+int jstorage = JDB.solveObj(".formStorageName")
+-- Will unlink "yourModFormStorage" from JDB, so this container isn't accessible via JFormDB or JDB interface anymore
 JDB.setObj("formStorageName", 0)
+
+-- Something like this will create NEW form storage, since old one isn't accessible
+JFormDB.setFlt(me, ".formStorageName.valueKey", 10)
 ```
 
 Slightly more advanced usage:
