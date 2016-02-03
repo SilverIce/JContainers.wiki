@@ -9,7 +9,7 @@ JC API declared by the following scripts:
 
 #### Persistence
 
-Keep in mind that everything you operate on in JContainers is persistent, and being stored in SKSE co-save file. How JContainers detects garbage? See [[Lifetime Management]]
+Keep in mind that everything you operate on in JContainers is persistent, and are stored in SKSE co-save file. How JContainers deals with unused objects, garbage? See [[Lifetime Management]]
 
 #### Instanceable containers
 
