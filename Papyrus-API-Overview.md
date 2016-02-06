@@ -5,7 +5,7 @@ JC API declared by the following scripts:
 - Instanceable containers, an objects - `JArray`, `JMap`, `JFormMap`, `JIntMap`. `Instanceable` means you can create multiple instances of arrays, maps, form-maps (the same way like you can have multiple arrays, strings in Papyrus)
 - `JValue` - in OOP world we'd say that `JArray`, `JMap`, `JFormMap`, `JIntMap` are inheriting `JValue` functionality.
 - Global containers - `JDB`, `JFormDB`. Unlike instanceable containers, there is only one instance of JDB, JFormDB, and you don't have to create them
-- Utility, JC installation validation - `JContainers`
+- Utility functionality - `JContainers`
 
 #### Persistence
 
@@ -72,8 +72,19 @@ Typical JDB usage would involve:
 
 - Put a data into JDB using following JDB functions: `setObj`, `solve*Setter` functions
 - Read the data back using `solve*` functions
+ ```lua
+ JDB.solveIntSetter(".vMYC.characterCount", 11, true)
+ JDB.solveObjSetter(".vMYC.characters", JArray.object(), true)
+ int count = JDB.solveInt(".vMYC.characterCount")
+ ```
+- Un-link your root objects from JDB when uninstalling your mod. 
+ ```lua
+ JDB.setObj("vMYC", 0)
+ ```
 
-```lua
+As you noticed, path-string always looks like `.rootKey.restOfPath` and may also contain `[N]` elements. See `Path Resolving` for more info about string paths and `setObj`, `solve*Setter` functions.
+
+ ```lua
  JDB.solveIntSetter(".vMYC.characterCount", 11, true)
  JDB.solveObjSetter(".vMYC.characters", JArray.object(), true)
  int count = JDB.solveInt(".vMYC.characterCount")
@@ -82,9 +93,8 @@ Typical JDB usage would involve:
  JArray.addStr(jcharacters, "Jack")
  -- firstName is "Jack"
  string firstname = JDB.solveStr(".vMYC.characters[0]")
-```
+ ```
 
-As you noticed, path-string always looks like `.rootKey.restOfPath` and may also contain `[N]` elements. See `Path Resolving` for more string-path info.
 After the code above will be executed, JDB structure will look like this:
 
 ```json
@@ -100,20 +110,8 @@ This is desired structure for any mod, it's best to keep your data inside single
 
 > **Important**
 >
-> Root key name (namespace) should be unique, so it won't conflict with the rest of JDB root keys, used by other modders. 
+> Form storage name should be unique, so it won't conflict with the rest of JDB root keys and JFormDB storage names, used by other modders.  
 
-Examples:
-
-```lua
- int property potionsArray
-   int function get()
-     return JDB.solveObj(".SWPR.deadlyPotions")
-   endfunction
-   function set(int object)
-    JDB.solveObjSetter(".SWPR.deadlyPotions", object, true)
-   endfunction
- endproperty
-```
 
 #### JFormDB
 
