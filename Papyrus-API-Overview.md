@@ -110,7 +110,7 @@ This is desired structure for any mod, it's best to keep your data inside single
 
 > **Important**
 >
-> Form storage name should be unique, so it won't conflict with the rest of JDB root keys and JFormDB storage names, used by other modders.  
+> Root key name should be unique, so it won't conflict with the rest of JDB root keys and JFormDB storage names, used by other modders.  
 
 
 #### JFormDB
