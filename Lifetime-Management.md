@@ -6,7 +6,7 @@ It's not obligation to use this functionality. The functionality requires an und
 
 #### Use-cases. Why you _may_ need to use and understand lifetime management functionality
 
-- A function execution takes too much time. Thus an object created in the beginning of the function execution have high chance of being destroyed before the function execution will complete:
+- A function execution takes lot of time, e.g. more than 10 sec. An object created in the beginning of the function execution have high chance of being destroyed before the function execution will complete:
 
  ```lua
  int function myFunc(Actor[] actors)
@@ -18,13 +18,14 @@ It's not obligation to use this functionality. The functionality requires an und
       Utility.Wait(4.0)
       JArray.addForm(o, actors[i])
     endwhile
+    -- the 'o' may not exist anymore
     return o
  endfunction
  ```
 
  Use of retain-release technique (or pools) helps avoid the issue.
 
-- A function gets called very often, creates plenty of unused objects. Due to 10 sec lifetime guarantee applied to newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JC, tell that the objects are not needed any more (with `JValue.zeroLifetime` function):
+- A function gets called very often, creates plenty of unused objects. Due to 10 sec lifetime guarantee applied to newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JContainers, tell that the objects are not needed any more (with `JValue.zeroLifetime` function):
 
  ```lua
  int function getKeyIndex(int map, string key) global
