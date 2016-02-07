@@ -59,9 +59,11 @@ function releaseObjectsWithTag(string tag)
  - Newly created object (for instance the object created with `object`, `objectWith*`, `all/Keys/Values` or `readFromFile` functions) gets returned into Papyrus.
  - An object A has no owners except another object B. When B gets destroyed, A gets released, A's reference count reaches zero, A's lifetime gets prolonged.
 
+
  > **Important**
  >
- > The caller of `JValue.retain` is responsible for releasing an object. Not released object will remain in save file forever. The worst thing is that such object may contain lot of another objects and the objects may also contain objects, thus whole graph of objects will hang in a memory and in a save file.
+ > The caller of `JValue.retain` is responsible for releasing the object. If the object won't be released the object will remain in SKSE co-save file forever, i.e. will consume disk space and RAM when the save file will be loaded.
+ > The worst part is that such object may contain plenty of other objects and these objects may also contain objects, thus whole graph of the objects will hang in RAM and in the save file.
 
  Illustration of reference counting:
  ![Illustration](https://camo.githubusercontent.com/bb8bc23e85d9308339679f27eab42de28acc192d/68747470733a2f2f6c68342e676f6f676c6575736572636f6e74656e742e636f6d2f2d3151374b2d3376543645382f55314b6b4b585641654f492f41414141414141414143452f4f6965662d3439474b59732f73302f6a636f6e7461696e657273253235323532302d25323532353230726561646d65253235323532302d2532353235323074656d702e706e67)
