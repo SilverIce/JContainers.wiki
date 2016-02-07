@@ -62,7 +62,7 @@ function releaseObjectsWithTag(string tag)
 
  > **Important**
  >
- > The caller of `JValue.retain` is responsible for releasing the object. If the object won't be released the object will remain in SKSE co-save file forever, i.e. will consume disk space and RAM when the save file will be loaded.
+ > The caller of `JValue.retain` is responsible for releasing the object. If the object won't be released the object will remain in SKSE co-save file forever, will consume disk space and RAM when the save file will be loaded.
  > The worst part is that such object may contain plenty of other objects and these objects may also contain objects, thus whole graph of the objects will hang in RAM and in the save file.
 
  Illustration of reference counting:
@@ -86,7 +86,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  self.followers = JArray.object()
  -- release the object
  self.followers = 0
- -- or replace it with another array
+ -- release previous object, retain a new one
  self.followers = JArray.object()
 
  int property followers hidden
