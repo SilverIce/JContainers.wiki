@@ -55,6 +55,8 @@ function releaseObjectsWithTag(string tag)
  ```
  JContainers uses simple owner counting (reference counting). Each object has a counter.  When an object gets inserted into another container or `JValue.retain` is called on that object, the object's counter increases by 1. When the object gets removed from a container or released via `JValue.release`, the reference counter decreases by 1.
 
+ To be honest, there are actually several distinct counters. When we talk that an object's reference count is 10, this means that 10 is sum of its counters. The one counter for `JValue.release` and `JValue.retain`. Another one for objects to reference (to own, contain etc) each other. That's why it's impossible to trick reference counter, for instance `JValue.release` won't decrease it if no-one called `JValue.retain` previously.
+
  JContainers temporarily (for ~10 sec) `prolongs lifetime`, i.e. owns an object, preventing the object destruction, in the following cases:
 
  - Newly created object (for instance the object created with `object`, `objectWith*`, `all/Keys/Values` or `readFromFile` functions) gets returned into Papyrus.
