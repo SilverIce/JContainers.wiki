@@ -1,38 +1,43 @@
 #### API overview
 
-JC API declared by the following scripts:
+JContainers API declared by the following scripts:
 
-- Instanceable containers, an objects - `JArray`, `JMap`, `JFormMap`, `JIntMap`. `Instanceable` means you can create multiple instances of arrays, maps, form-maps (the same way like you can have multiple arrays, strings in Papyrus)
-- `JValue` - in OOP world we'd say that `JArray`, `JMap`, `JFormMap`, `JIntMap` are inheriting `JValue` functionality.
-- Global containers - `JDB`, `JFormDB`. Unlike instanceable containers, there is only one instance of JDB, JFormDB, and you don't have to create them
+- Instanceable containers, an objects - `JArray`, `JMap`, `JFormMap`, `JIntMap`. You can create multiple instances of arrays, maps, form-maps (the same way like you can have multiple arrays, strings in Papyrus)
+- `JValue` - in OOP world we'd say that `JArray`, `JMap`, `JFormMap`, `JIntMap` are inheriting `JValue` functionality. For instance, all containers are serializable thus `JValue` implements `readFromFile` and `writeToFile` functions.
+- Global containers - `JDB`, `JFormDB`. Unlike instanceable containers, there is only one instance of JDB, JFormDB in game, and you don't have to create them manually
 - Utility functionality - `JContainers`
 
 #### Persistence
 
-Keep in mind that everything you operate on in JContainers is persistent, and are stored in SKSE co-save file. How JContainers deals with unused objects, garbage? See [[Lifetime Management]]
+Keep in mind that everything you operate on in JContainers is persistent, stored in SKSE co-save file. How JContainers deals with unused objects, garbage? See [[Lifetime Management]]
 
 #### Instanceable containers
+
+- Any instanceable object in JContainers (even JDB) have unique number assigned, i.e. `identifier`
+- `Identifier` is a plain integer number, which ranges from -2^31 to 2^31
+- Zero identifier points to a non-existing object
+- Most of JContainers functions accept `identifier` as fist argument
 
 To use any instanceable object, you must first create (instantiate) it with the `object` function or retrieve it from somewhere:
 
 ```lua
-int array = JArray.object()
-int map = JMap.object()
-int anotherArray = JDB.solveObj(".myArray")
+int arrayId = JArray.object()
+int mapId = JMap.object()
 ```
-Any function that returns an object actually returns its **identifier**. An identifier is a unique number that ranges from -2^31 to 2^31. Zero identifier points to a non-existing object. Each container is distinguished by this identifier. It's almost the only way to interact with a container. 
+
+Any function that returns an object actually returns its **identifier**. An identifier is a unique number that ranges from -2^31 to 2^31. Zero identifier points to a non-existing object. Each container is distinguished by this identifier.
 
 Once created, you may put data in the array, the map:
 ```lua
-JArray.addStr(array, "it’s me")
-JArray.addForm(array, GetTargetActor())
-JMap.setInt(map, "health", GetTargetActor().getAV("health"))
+JArray.addStr(arrayId, "it’s me")
+JArray.addForm(arrayId, GetTargetActor())
+JMap.setInt(mapId, "health", GetTargetActor().getAV("health"))
 ```
 And read the data back:        
 ```lua
-string text = JArray.getStr(array, 0)
-form actor = JArray.getForm(array, 1)
-int health = JMap.getInt(map, "health")
+string text = JArray.getStr(arrayId, 0)
+form actor = JArray.getForm(arrayId, 1)
+int health = JMap.getInt(mapId, "health")
 ```
 
 #### JArray
