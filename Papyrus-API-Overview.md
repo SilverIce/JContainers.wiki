@@ -87,7 +87,7 @@ Typical JDB usage would involve:
  JDB.setObj("vMYC", 0)
  ```
 
-As you noticed, path-string always looks like `.rootKey.restOfPath` and may also contain `[N]` elements. See `Path Resolving` for more info about string paths and `setObj`, `solve*Setter` functions.
+As you noticed, path-string always looks like `.rootKey.restOfPath` and may also contain `[N]` elements. See [[Feature Overview#path resolving]] for more info about string paths and `setObj`, `solve*Setter` functions.
 
  ```lua
  JDB.solveIntSetter(".vMYC.characterCount", 11, true)
@@ -120,7 +120,7 @@ This is desired structure for any mod, it's best to keep your data inside single
 
 #### JFormDB
 
-Provides a convenient way to associate values with a form. You may find it looking like a mix of JMap and JDB - like JDB, there is only one JFormDB in game, and it's associative container, like JMap. Also it supports path resolving.
+Provides a convenient way to associate values with a form. You may find it looking like a mix of JMap and JDB - like JDB, there is only one JFormDB in game, and it's associative container, like JMap. Also it supports [[Feature Overview#path resolving]].
 To store or retrieve value form-key and string path must be passed:
 
 ```lua
