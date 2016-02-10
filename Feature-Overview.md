@@ -96,21 +96,21 @@ Form eyeForm = JMap.getForm(JMap.getObj(JMap.getObj(root, "Mark"), "eyes"), "for
 
 Wouldn't it be simpler to retrieve this value by specifying path, like ".Mark.eyes.form", rather than doing this? Obviously, this is where path resolving comes into the scene.
 
-Path resolving is the feature that allows travel from root objects to descendant sub-object and their leaves and obtain or assign values. Everything in JContainers is an object (and a container), thus everything supports path resolving. This includes JDB and JFormDB.
+Path resolving is the feature that allows travel from root objects to descendant sub-objects and their leaves and obtain or assign values. Everything in JContainers is an object (and a container), thus everything supports path resolving. This includes JDB and JFormDB.
 
 The feature implemented via groups of `solve<Type>` and `solve<Type>Setter` functions. All the functions accept `path` parameter, a string - it is a set of joined path elements: `element1, element2, .. elementN` and each path element is either `[Index]`, `[formId]`, `[__formData|Plugin|formId"]` in case element accesses JArray, JFormMap or JIntMap or `.stringKey` in case element accesses JMap. Of course, `solve<Type>`, `solve<Type>Setter` functions will fail obtain or set a value if
 
-- One of the elements in the path doesn't exist in the structure
-- Path tries to access `TypeA` value, but real value type is `TypeB`. Exception is Float and Int types
-- Path element like `[N]` accesses empty JArray. Out of bounds access
-- Path element like `.key` accesses JArray
-- Path element like `[N]` accesses JMap
+- One of the elements in the path doesn't exist in the structure. `solve<Type>Setter` functions are allowed to alter the structure in some cases.
+- Path tries to access `TypeA` value, but real value type is `TypeB`. Exception is Float and Int types. Also `solve<Type>Setter` functions are allowed to change value type.
+- Path element like `[N]` accesses empty or way too small JArray container. Out of bounds access.
+- Path element like `.key` accesses JArray, JIntMap or JFormMap containers.
+- Path element like `[N]` accesses JMap container.
 
 Usage of `solveForm`, `solveIntSetter`:
 
 ```lua
 Form eyeForm = JValue.solveForm(root, ".Mark.eyes.form")
-Bool succeed = JValue.solveFormSetter(root, ".Mark.beard.probability", 25)
+Bool succeed = JValue.solveIntSetter(root, ".Mark.beard.probability", 25)
 ```
 
 The group of `solve<Type>Setter` functions changes (assigns) values. The functions accept `path` and an optional `createMissingKeys` argument - if set to `True`, it will try to modify structure and insert missing keys, create and insert any missing JMaps, JIntMaps, JFormMaps in its attempt to not fail. Since we're trying to preserve existing information, the functions still may fail.
@@ -118,8 +118,8 @@ The group of `solve<Type>Setter` functions changes (assigns) values. The functio
 For instance
 
 ```lua
-JValue.solveFormSetter(root, ".Mark.beard.probability", 25)
-JValue.solveFormSetter(root, ".Maria.beard.probability", 0, createMissingKeys=True)
+JValue.solveIntSetter(root, ".Mark.beard.probability", 25)
+JValue.solveIntSetter(root, ".Maria.beard.probability", 0, createMissingKeys=True)
 ```
 
 ```json
