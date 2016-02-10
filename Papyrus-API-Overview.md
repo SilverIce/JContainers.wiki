@@ -77,17 +77,19 @@ Typical JDB usage would involve:
 
 - Put a data into JDB using following JDB functions: `setObj`, `solve*Setter` functions
 - Read the data back using `solve*` functions
+
  ```lua
  JDB.solveIntSetter(".vMYC.characterCount", 11, true)
  JDB.solveObjSetter(".vMYC.characters", JArray.object(), true)
  int count = JDB.solveInt(".vMYC.characterCount")
  ```
+
 - Un-link your root objects from JDB when uninstalling your mod. 
  ```lua
  JDB.setObj("vMYC", 0)
  ```
 
-As you noticed, path-string always looks like `.rootKey.restOfPath` and may also contain `[N]` elements. See [[Feature Overview#path resolving]] for more info about string paths and `setObj`, `solve*Setter` functions.
+As you noticed, path-string always looks like `.rootKey.restOfPath` and may also contain `[N]` elements. See [[Feature Overview#path resolving]] for more info about string paths and `solve*`, `solve*Setter` functions.
 
  ```lua
  JDB.solveIntSetter(".vMYC.characterCount", 11, true)
