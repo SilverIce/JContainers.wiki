@@ -110,7 +110,7 @@ Usage of `solveForm`, `solveIntSetter`:
 
 ```lua
 Form eyeForm = JValue.solveForm(root, ".Mark.eyes.form")
-JValue.solveFormSetter(root, ".Mark.beard.probability", 25)
+Bool succeed = JValue.solveFormSetter(root, ".Mark.beard.probability", 25)
 ```
 
 The group of `solve<Type>Setter` functions changes (assigns) values. The functions accept `path` and an optional `createMissingKeys` argument - if set to `True`, it will try to modify structure and insert missing keys, create and insert any missing JMaps, JIntMaps, JFormMaps in its attempt to not fail. Since we're trying to preserve existing information, the functions still may fail.
