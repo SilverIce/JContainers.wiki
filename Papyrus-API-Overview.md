@@ -123,7 +123,7 @@ This is desired structure for any mod, it's best to keep your data inside single
 #### JFormDB
 
 Provides a convenient way to associate values with a form. You may find it looking like a mix of JMap and JDB - like JDB, there is only one JFormDB in game, and it's associative container, like JMap. Also it supports [[Feature Overview#path resolving]].
-To store or retrieve value form-key and string path must be passed:
+To store or retrieve value form `fKey` and string `path` must be passed:
 
 ```lua
 -- store values
@@ -136,13 +136,13 @@ JFormDB.solveFormSetter(me, ".yourModFormStorage.parentKey.me", me, True)
 float value = JFormDB.getFlt(me, ".yourModFormStorage.valueKey")
 ```
 
-String path must always consist of two parts: `formStorageName` plus `valueKey` or `valuePath`, e.g. `.formStorageName.valueKey` or `.formStorageName.path.to.value`. `valueKey` is a key used to retrieve value or create (valueKey, value) pair for a form. `valuePath` is a path used for path resolving.
+String `path` must always consist of two parts: `formStorageName` plus `valueKey` or `valuePath`, e.g. `.formStorageName.valueKey` or `.formStorageName.path.to.value`. `valueKey` is a key used to retrieve value or create (valueKey, value) pair for a form. `valuePath` is a path used for path resolving.
 
 > **Important**
 >
 > Form storage name should be unique, so it won't conflict with the rest of JDB root keys and JFormDB storage names, used by other modders. 
 
-Form storage is just an instance of `JFormMap` containing `(formKey, Entry)` pairs, linked to JDB (JDB contains `(storage-name, JFormMap)` pairs). And `Entry` is just an instance of `JMap`. The fact that form storage is a separate storage, not single container that is shared among many mods, makes it possible to delete it without any risk to delete another mod's data:
+Form storage is just an instance of `JFormMap` containing `(formKey, Entry)` pairs, linked to JDB (JDB contains `(storage-name, Form-storage)` pairs). And `Entry` is just an instance of `JMap`. The fact that form storage is a separate storage, not single container that is shared among many mods, makes it possible to delete it without any risk to delete another mod's form storage data:
 
 ```lua
 -- @jstorage is JFormMap container
