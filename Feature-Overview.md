@@ -70,36 +70,78 @@ string name = JMap.getStr(data, "name")
 
 ### Path resolving
 
-This feature simplifies an access to values of nested objects via group of `solve*` and `solve*Setter` functions. Each function takes path specifier, which determines in which key to search for a value. 
-Path is a set of joined path elements: `element1, element2, .. elementN` and each path element is either `[Index]`, `[formId]`, `[__formData|Plugin|formId"]` in case element accesses JArray, JFormMap or JIntMap or `.stringKey` in case element accesses JMap.
+Given the following structure and we need to retrieve "form" value of Mark's eyes:
 
-For example, `solveInt` in code below:
-
-```lua
-solveInt(objectA, ".keyA[4].keyB")
--- and objectA may look like this:
-objectA = {
-  "keyA": [0,0,0,0,{"keyB": "anything"}]
+```json
+{
+  "Mark": {
+    "eyes": {
+      "form": "__formData|Skyrim.esm|0xe1e2",
+      "enabled": false,
+      "probability": 89
+    },
+    "beard": {
+      "form": "__formData|Skyrim.esm|0xbea1d",
+      "enabled": false,
+      "probability": 43
+    }
+  }
 }
 ```
-retrieves a value which is associated with keyB of JMap, which located at 4-th index of JArray, which is associated with keyA of objectA-JMap. Huh.
-
-`solve*Setter` changes (assigns) a value. Also there is an optional `createMissingKeys` argument - if enabled, will insert any missing JMap key during path traversal. For example, calling `solveFltSetter(objectA, ".key1.key2", 3.14, true)` on an empty objectA will create new JMap B containing `{"key2", 3.14}` pair and associate objectA with new JMap B (i.e. `{"key1", {"key2": 3.14}}` structure will be created). `solve*Setter` fails if `createMissingKeys` is disabled and any key in the path is missing.
-
-More examples:
 
 ```lua
-info = {
-    "classicPreset" :  {
-        "campfileLighting" : "Automatic"
-    },
-    "numbers" : [0, 1, 2, 3]
-}
+int root = ...
+Form eyeForm = JMap.getForm(JMap.getObj(JMap.getObj(root, "Mark"), "eyes"), "form")
+```
 
-string lightingType = JValue.solveStr(info, ".classicPreset.campfileLighting")
-JValue.solveStrSetter(info, ".classicPreset.campfileLighting", "Non-Automatic")
-int firstNumber = JValue.solveInt(info, ".numbers[0]")
-JValue.solveIntSetter(info, ".numbers[0]", 10)
+Wouldn't it be simpler to retrieve this value by specifying path, like ".Mark.eyes.form", rather than doing this? Obviously, this is where path resolving comes into the scene.
+
+Path resolving is the feature that allows travel from root objects to descendant sub-object and their leaves and obtain or assign values. Everything in JContainers is an object (and a container), thus everything supports path resolving. This includes JDB and JFormDB.
+
+The feature implemented via groups of `solve<Type>` and `solve<Type>Setter` functions. All the functions accept `path` parameter, a string - it is a set of joined path elements: `element1, element2, .. elementN` and each path element is either `[Index]`, `[formId]`, `[__formData|Plugin|formId"]` in case element accesses JArray, JFormMap or JIntMap or `.stringKey` in case element accesses JMap. Of course, `solve<Type>`, `solve<Type>Setter` functions will fail obtain or set a value if
+
+- One of the elements in the path doesn't exist in the structure
+- Path tries to access <TypeA> value, but real value type is <TypeB>. Exception is Float and Int types
+- Path element like `[N]` accesses empty JArray. Out of bounds access
+- Path element like `.key` accesses JArray
+- Path element like `[N]` accesses JMap
+
+Usage of `solveForm`, `solveIntSetter`:
+
+```lua
+Form eyeForm = JValue.solveForm(root, ".Mark.eyes.form")
+JValue.solveFormSetter(root, ".Mark.beard.probability", 25)
+```
+
+The group of `solve<Type>Setter` functions changes (assigns) values. The functions accept `path` and an optional `createMissingKeys` argument - if set to `True`, it will try to modify structure and insert missing keys, create and insert any missing JMaps, JIntMaps, JFormMaps in its attempt to not fail. Since we're trying to preserve existing information, the functions still may fail.
+
+For instance
+
+```lua
+JValue.solveFormSetter(root, ".Mark.beard.probability", 25)
+JValue.solveFormSetter(root, ".Maria.beard.probability", 0, createMissingKeys=True)
+```
+
+```json
+{
+  "Maria": {
+    "beard": {
+      "probability": 0
+    }
+  },
+  "Mark": {
+    "eyes": {
+      "form": "__formData|Skyrim.esm|0xe1e2",
+      "enabled": false,
+      "probability": 25
+    },
+    "beard": {
+      "form": "__formData|Skyrim.esm|0xbea1d",
+      "enabled": false,
+      "probability": 43
+    }
+  }
+}
 ```
 
 ### Collection operators
