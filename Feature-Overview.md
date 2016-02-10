@@ -101,7 +101,7 @@ Path resolving is the feature that allows travel from root objects to descendant
 The feature implemented via groups of `solve<Type>` and `solve<Type>Setter` functions. All the functions accept `path` parameter, a string - it is a set of joined path elements: `element1, element2, .. elementN` and each path element is either `[Index]`, `[formId]`, `[__formData|Plugin|formId"]` in case element accesses JArray, JFormMap or JIntMap or `.stringKey` in case element accesses JMap. Of course, `solve<Type>`, `solve<Type>Setter` functions will fail obtain or set a value if
 
 - One of the elements in the path doesn't exist in the structure
-- Path tries to access <TypeA> value, but real value type is <TypeB>. Exception is Float and Int types
+- Path tries to access `TypeA` value, but real value type is `TypeB`. Exception is Float and Int types
 - Path element like `[N]` accesses empty JArray. Out of bounds access
 - Path element like `.key` accesses JArray
 - Path element like `[N]` accesses JMap
