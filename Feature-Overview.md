@@ -94,11 +94,11 @@ int root = ...
 Form eyeForm = JMap.getForm(JMap.getObj(JMap.getObj(root, "Mark"), "eyes"), "form")
 ```
 
-Wouldn't it be simpler to retrieve this value by specifying path, like ".Mark.eyes.form", rather than doing this? Obviously, this is where path resolving comes into the scene.
+Wouldn't it be simpler to retrieve this value by specifying a path, like ".Mark.eyes.form", rather than doing this? Obviously, this is where path resolving comes into the scene.
 
 Path resolving is the feature that allows travel from root objects to descendant sub-objects and their leaves and obtain or assign values. Everything in JContainers is an object (and a container), thus everything supports path resolving. This includes JDB and JFormDB.
 
-The feature implemented via groups of `solve<Type>` and `solve<Type>Setter` functions. All the functions accept `path` parameter, a string - it is a set of joined path elements: `element1, element2, .. elementN` and each path element is either `[Index]`, `[formId]`, `[__formData|Plugin|formId"]` in case element accesses JArray, JFormMap or JIntMap or `.stringKey` in case element accesses JMap. Of course, `solve<Type>`, `solve<Type>Setter` functions will fail obtain or set a value if
+The feature implemented via groups of `solve<Type>` and `solve<Type>Setter` functions. All the functions accept `path` parameter, a string - it is a set of joined path elements: `element1, element2, .. elementN` and each path element is either `[Index]`, `[formId]`, `[__formData|Plugin|formId"]` in case element accesses JArray, JFormMap or JIntMap container or `.stringKey` in case element accesses JMap container. Of course, `solve<Type>`, `solve<Type>Setter` functions will fail obtain or set a value if
 
 - One of the elements in the path doesn't exist in the structure. `solve<Type>Setter` functions are allowed to alter the structure in some cases.
 - Path tries to access `TypeA` value, but real value type is `TypeB`. Exception is Float and Int types. Also `solve<Type>Setter` functions are allowed to change value type.
