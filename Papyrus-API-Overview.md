@@ -174,3 +174,18 @@ JDB.solveObjSetter(".yourModFormStorage", JValue.readFromFile("file.json"), true
 JValue.writeToFile(JFormDB.findEntry("yourModFormStorage", me), "tototo.json")
 ```
 
+JFormDB is actually agglomerate of multiple objects. See why:
+
+```
+JFormDB.setFlt(me, ".yourModFormStorage.valueKey", 10)
+-- Line above equals to the following pseudocode:
+JDB.yourModFormStorage[me].valueKey = 10
+
+JFormDB.setEntry("yourModFormStorage", me, 0)
+-- Equals to:
+JDB.yourModFormStorage[me] = None
+
+JFormDB.solveStrSetter(me, ".yourModFormStorage.parentKey.name", me.GetName(), True)
+-- Equals to:
+JDB.yourModFormStorage[me].parentKey.name = me.GetName()
+```
