@@ -176,7 +176,7 @@ JValue.writeToFile(JFormDB.findEntry("yourModFormStorage", me), "tototo.json")
 
 JFormDB is actually agglomerate of multiple objects. See why:
 
-```
+```lua
 JFormDB.setFlt(me, ".yourModFormStorage.valueKey", 10)
 -- Line above equals to the following pseudocode:
 JDB.yourModFormStorage[me].valueKey = 10
