@@ -136,20 +136,19 @@ JFormDB.solveFormSetter(me, ".yourModFormStorage.parentKey.me", me, True)
 float value = JFormDB.getFlt(me, ".yourModFormStorage.valueKey")
 ```
 
-String path must always consist of two parts: `formStorageName` and `valueKey`, e.g. `.formStorageName.valueKey`.
-
-`valueKey` is a key used to retrieve value or create (valueKey, value) pair for a form.
+String path must always consist of two parts: `formStorageName` plus `valueKey` or `valuePath`, e.g. `.formStorageName.valueKey` or `.formStorageName.path.to.value`. `valueKey` is a key used to retrieve value or create (valueKey, value) pair for a form. `valuePath` is a path used for path resolving.
 
 > **Important**
 >
 > Form storage name should be unique, so it won't conflict with the rest of JDB root keys and JFormDB storage names, used by other modders. 
 
-Form storage name is a JFormMap containing {formKey, {valueKey, value}} associations. It was added to avoid possible collisions: one mod may occasionally override value written by another mod if I'd allowed simple paths without storage name part. The fact that it is a separate storage makes it possible to access that storage, delete it without any risk to delete another mod's data:
+Form storage is just an instance of `JFormMap` containing `(formKey, Entry)` pairs, linked to JDB (JDB contains `(storage-name, JFormMap)` pairs). And `Entry` is just an instance of `JMap`. The fact that form storage is a separate storage, not single container that is shared among many mods, makes it possible to delete it without any risk to delete another mod's data:
 
 ```lua
 -- @jstorage is JFormMap container
 int jstorage = JDB.solveObj(".formStorageName")
--- Will unlink "yourModFormStorage" from JDB, so this container isn't accessible via JFormDB or JDB interface anymore
+-- Will unlink (I'd lied if I'd say just 'delete') "yourModFormStorage" from JDB,
+-- so this container isn't accessible via JFormDB or JDB interface anymore
 JDB.setObj("formStorageName", 0)
 
 -- Something like this will create NEW form storage, since old one isn't accessible
