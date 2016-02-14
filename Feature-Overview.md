@@ -95,7 +95,9 @@ Form eyeForm = JMap.getForm(JMap.getObj(JMap.getObj(root, "Mark"), "eyes"), "for
 ```
 
 Wouldn't it be simpler to retrieve this value by specifying a path, like ".Mark.eyes.form", rather than doing this? Obviously, this is where path resolving comes into the scene.
+
 Path resolving is the feature that allows travel from root objects to their sub-objects and their values, obtain or assign values. Everything in JContainers is an object (and a container), thus everything supports path resolving. This includes JDB and JFormDB.
+
 The feature implemented via groups of `solve<Type>` and `solve<Type>Setter` functions. All the functions accept `path` parameter, a string - it is a set of joined path elements: `element1, element2, .. elementN` and each path element is either `[Index]`, `[formId]`, `[__formData|Plugin|formId"]` in case element accesses JArray, JFormMap or JIntMap container or `.stringKey` in case element accesses JMap container.
 The functions will fail to obtain or set a value if:
 
