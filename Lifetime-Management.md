@@ -25,6 +25,8 @@ It's not obligation to use this functionality. The functionality requires an und
 
  Use of retain-release technique (or pools) helps avoid the issue.
 
+- You want to have a script's property referencing JContainers object. `JValue.releaseAndRetain` is the way to go.
+
 - A function gets called very often, creates plenty of unused objects. Due to 10 sec lifetime guarantee applied to newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JContainers, tell that the objects are not needed any more (with `JValue.zeroLifetime` function):
 
  ```lua
