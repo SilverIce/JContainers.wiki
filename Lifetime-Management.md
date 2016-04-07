@@ -23,9 +23,9 @@ It's not obligation to use this functionality. The functionality requires an und
  endfunction
  ```
 
- Use of retain-release technique (or pools) helps avoid the issue.
+ Use of retain-release technique helps avoid the issue.
 
-- You want to have a script's property referencing JContainers object. `JValue.releaseAndRetain` is the way to go.
+- You want to reference JContainers' object with script's fields. `JValue.releaseAndRetain` is the way to go. It's best to wrap `JValue.releaseAndRetain` into a property with custom getter and setter. See below.
 
 - A function gets called very often, creates plenty of unused objects. Due to 10 sec lifetime guarantee applied to newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JContainers, tell that the objects are not needed any more (with `JValue.zeroLifetime` function):
 
