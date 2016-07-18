@@ -125,7 +125,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  > **Important**
  >
  > Pools are global, so choose pool name wisely. Pools with equal names are actually the same pool.
- > I would not recommend to use pools in global functions - global functions are re-entrant, e.g. you can have 20 threads executing the same function, and the threads will share the same pool. v4.0 will have no pools, probably
+ > I would not recommend to use pools in global functions - global functions are re-entrant, e.g. you can have 20 threads executing the same function, and the threads will share the same pool, which may cause troubles - one thread may clean the pool while another one will still use it. v4.0 will have no pools, probably
 
  ```lua
  int tempMap = JValue.addToPool(JMap.object(), "uniquePoolName")
