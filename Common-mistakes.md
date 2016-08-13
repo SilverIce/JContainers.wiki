@@ -1,0 +1,16 @@
+## Dangling object indentifiers
+
+Never do this, especially if `jobjectId` is a field in a script. This leaves _dangling_ object identifier. When the object pointed by `jobjectId` identifier will be deleted, the identifier may be reused (after some time) for a new object created elsewhere, and `jobjectId` will point to that new object.
+
+```lua
+JValue.release(jobjectId)
+```
+
+Something like this looks ok. In case `jobjectId` is a field, it's best to use properties to incapsulate release & retain operation as shown in [[Memory Management]].
+
+```lua
+jobjectId = JValue.release(jobjectId)
+```
+
+
+
