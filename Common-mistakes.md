@@ -6,7 +6,7 @@ Never do this, especially if `jobjectId` is a field in a script. This leaves _da
 JValue.release(jobjectId)
 ```
 
-Something like this looks ok. In case `jobjectId` is a field, it's best to use properties to incapsulate release & retain operation as shown in [[Memory Management]].
+Something like this looks ok. In case `jobjectId` is a field, it's best to use properties to incapsulate release & retain operation as shown in [[Lifetime Management]].
 
 ```lua
 jobjectId = JValue.release(jobjectId)
