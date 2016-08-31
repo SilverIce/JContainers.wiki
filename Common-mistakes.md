@@ -1,6 +1,6 @@
-## Dangling object indentifiers
+## Dangling object identifiers
 
-Never release an object without zeroing its identifier, especially if `jobjectId` is a field in a script (and not some local variable). This leaves _dangling_ object identifier. When the object pointed by `jobjectId` identifier will be deleted, the identifier (the number itself) may be reused (after some time) for a new object created elsewhere, and `jobjectId` will point to that new object.
+Don't release an object without zeroing its identifier, especially if `jobjectId` is a field in a script (and not some local variable). This leaves _dangling_ object identifier. When the object pointed by `jobjectId` identifier will be deleted, the identifier (the number itself) may be reused (after some time) for a new object created elsewhere, and `jobjectId` will point to that new object.
 
 ```lua
 JValue.release(jobjectId)
