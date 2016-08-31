@@ -4,6 +4,7 @@
 * [[Lifetime Management]]
 * [[Tips and tricks]]
 * [[Known Pitfalls]]
+* [[Common mistakes]]
 
 **Tutorials**
   * [[Getting Started]]
