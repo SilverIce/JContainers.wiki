@@ -111,7 +111,17 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```lua
  int function zeroLifetime(int object)
  ```
- Use case described above (see Use Cases). If nothing retains or contains an object - the function minimizes object's lifetime, returns the object. The function does not release the object.
+ The function minimizes object's lifetime (helps JC to delete the object as soon as possible) if the object's lifetime is prolonged, which in return allows consume less amount of resources. The lifetime is prolonged when nothing owns an object i.e. if nothing retains or contains/references the object. The function does not release the object. Use case:
+ ```lua
+ int function getKeyIndex(int map, string key) global
+    -- initially `keysArray` array lifetime set to 10 sec 
+    int keysArray = JMap.allKeys(map)
+    int index = JArray.findStr(keysArray, key)
+    -- reduces `keysArray` lifetime to minimum
+    JValue.zeroLifetime(keysArray)
+    return index
+ endfunction
+ ```
 
 - Pools: 
 
@@ -120,12 +130,12 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  function cleanPool(string poolName) global native
  ```
 
- A `Pool` is a timer-saver functionality, a container. Pools are handy when you need to retain (and then release) some big group of objects without having to release all the objects manually. The `poolName` parameter is a unique string that identifies that pool. Internally the `Pool` is `JArray` - the function `addToPool` adds the `object` parameter into underlying array, retains the object. `cleanPool` clears the array, releasing its contents.  
+ A `Pool` is a timer-saver functionality. Pools are handy when you need to retain (and then release) some big group of objects without having to release all the objects manually. The `poolName` parameter is a unique string that identifies that pool. Internally the `Pool` is `JArray` - the function `addToPool` adds the `object` parameter into underlying array, retains the object. `cleanPool` clears the array, releasing its contents.  
 
  > **Important**
  >
  > Pools are global, so choose pool name wisely. Pools with equal names are actually the same pool.
- > I would not recommend to use pools in global functions - global functions are re-entrant, e.g. you can have 20 threads executing the same function, and the threads will share the same pool, which may cause troubles - one thread may clean the pool while another one will still use it. v4.0 will have no pools, probably
+ > I would not recommend to use pools in global functions - global functions are re-entrant, e.g. you can have 20 threads executing the same function, and the threads will share the same pool, which may cause troubles - one thread may clean the pool while another one will expect it exists and will still use it. JC v4.0 will have no Pool functionality, probably
 
  ```lua
  int tempMap = JValue.addToPool(JMap.object(), "uniquePoolName")
@@ -133,7 +143,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  -- in any function later:
  JValue.cleanPool("uniquePoolName")
  ```
- Hand-made Pool could look like this:
+ Under the hood the Pool implementation can be described as:
  ```lua
 function int addToPool(string poolName, int obj) global
   int pool = JDB.solveObj(".pools."+poolName)
