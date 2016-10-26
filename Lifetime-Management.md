@@ -6,7 +6,7 @@ It's not obligation to use this functionality. The functionality requires an und
 
 #### Use-cases. Why you _may_ need to use and understand lifetime management functionality
 
-- A function execution takes lot of time, e.g. more than 10 sec. An object created in the beginning of the function execution have high chance of being destroyed before the function execution will complete:
+- A function execution takes lot of time, e.g. more than 10 sec. The object created in the beginning of the function execution have high chance of being destroyed before the function execution will complete:
 
  ```lua
  int function myFunc(Actor[] actors)
@@ -25,7 +25,20 @@ It's not obligation to use this functionality. The functionality requires an und
 
  Use of retain-release technique helps avoid the issue.
 
-- You want to reference JContainers' object with script's fields. `JValue.releaseAndRetain` is the way to go. It's best to wrap `JValue.releaseAndRetain` into a property with custom getter and setter. See below.
+- You want to reference JContainers' object with script's fields. `JValue.releaseAndRetain` is the way to go. It's best to encapsulate/hide use of`JValue.releaseAndRetain` function with a property with custom getter and setter function. See below.
+
+ ```lua
+ int property followers hidden
+     int function get()
+        return _followers
+     endFunction
+     function set(int jobject)
+        _followers = JValue.releaseAndRetain(_followers, jobject, "makeMeUnique")
+     endFunction
+ endProperty
+    
+ int _followers = 0
+ ```
 
 - A function gets called very often, creates plenty of unused objects. Due to 10 sec lifetime guarantee applied to newly created objects, the objects created by that function are forced to persist for that period of time. It's desirable to help JContainers, tell that the objects are not needed any more (with `JValue.zeroLifetime` function):
 
@@ -95,12 +108,12 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  self.followers = JArray.object()
 
  int property followers hidden
-    int function get()
+     int function get()
         return _followers
-    endFunction
-    function set(int value)
-        _followers = JValue.releaseAndRetain(_followers, value, "<uniqueTag>")
-    endFunction
+     endFunction
+     function set(int value)
+        _followers = JValue.releaseAndRetain(_followers, value, "makeMeUnique")
+     endFunction
  endProperty
     
  int _followers = 0
@@ -111,7 +124,7 @@ int function releaseAndRetain(int previousObject, int newObject, string tag="")
  ```lua
  int function zeroLifetime(int object)
  ```
- The function minimizes object's lifetime (helps JC to delete the object as soon as possible) if the object's lifetime is prolonged, which in return allows consume less amount of resources. The lifetime is prolonged when nothing owns an object i.e. if nothing retains or contains/references the object. The function does not release the object. Use case:
+ The function minimizes object's lifetime (helps JC to delete the object as soon as possible) if the object's lifetime is prolonged, if nothing retains or contains/references the object, which in return allows consume less amount of resources. The function does not release the object. Use case:
  ```lua
  int function getKeyIndex(int map, string key) global
     -- initially `keysArray` array lifetime set to 10 sec 
@@ -159,3 +172,4 @@ function cleanPool(string poolName) global
   JMap.removeKey(JDB.solveObj(".pools"), poolName)
 endfunction
  ```
+
