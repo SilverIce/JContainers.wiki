@@ -3,7 +3,7 @@
 JContainers API declared by the following scripts:
 
 - Instanceable containers, an objects - `JArray`, `JMap`, `JFormMap`, `JIntMap`. You can create multiple instances of arrays, maps, form-maps (the same way like you can have multiple arrays, strings in Papyrus)
-- `JValue` - in OOP world we'd say that `JArray`, `JMap`, `JFormMap`, `JIntMap` are inheriting `JValue` functionality. For instance, all containers are serializable thus `JValue` implements `readFromFile` and `writeToFile` functions.
+- `JValue` - declares common functionality shared by `JArray`, `JMap`, `JFormMap`, `JIntMap`. For instance, all containers are JSON-serializable, thus `JValue` implements `readFromFile` and `writeToFile` functionp.
 - Global containers - `JDB`, `JFormDB`. Unlike instanceable containers, there is only one instance of JDB, JFormDB in game, and you don't have to create them manually
 - Utility functionality - `JContainers`
 
