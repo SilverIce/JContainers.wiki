@@ -1,7 +1,7 @@
 * [[Home]]
 * [[Papyrus API Overview]]
 * [[Feature Overview]]
-* *NEW* [[Domains]]
+* *v3.3* [[Domains]]
 * [[Lifetime Management]]
 * [[Tips and tricks]]
 * [[Known Pitfalls]]
