@@ -2,7 +2,7 @@
 
 ### Domains Feature
 
-The Purpose:
+##### The Purpose
 
 - Automatic removal of JContainers' data on per-mod basis. A mod stores its data in a domain. Next time a save file loaded the domain and its data which belongs to the mod won't be loaded if the mod is not installed.
 - Reduces the chances that an author will erroneously mess someone else's data stored in another JContainers' domain.
