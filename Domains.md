@@ -11,7 +11,10 @@ The Domain is isolated, standalone sandbox, non-shared (the data is stored in a 
 
 ##### How to create a domain
 
-Rename `JContainers_DomainsExample.psc` into `AnyFilename.psc` (change the script name also), compile it and distribute with your mod. Put an empty `AnyFilename` folder into `Data/SKSE/Plugins/JCData/Domains/`. Import `AnyFilename` script into your Papyrus scripts. Find and replace JXXX.yyyy with JXXX_yyyy. For instance, `JArray.object()` should be replaced with `JArray_object()`. Some functions (the ones, declared in JContainers.psc) can not belong to any domain, and `JContainers_DomainsExample.psc` won't declare them.
+- Rename the `JContainers_DomainsExample.psc` into `AnyFilename.psc` (edit the file to change the script name also), compile the script and distribute both PEX ad PSC files with your mod.
+- Put an empty `AnyFilename` folder into `Data/SKSE/Plugins/JCData/Domains/`. Distribute the folder as well.
+- Import `AnyFilename` script into your Papyrus scripts.
+- Find and replace `JXXX.yyyy` with `JXXX_yyyy`. For instance, `JArray.object()` should be replaced with `JArray_object()`. Note that the functions from `JContainers.psc` do not belong to any domain, and their usage should be changed (also `JContainers_DomainsExample.psc` won't declare them).
 
 Example of the mod that use domain - https://github.com/SilverIce/PosePicker/commit/38d09404bb8db6c8e07548650bb327a445c452fd
 
