@@ -4,7 +4,7 @@
 
 ##### The Purpose
 
-- Automatic removal of JContainers' data on per-mod basis. A mod stores its data in a domain. Next time a save file loaded the domain and its data which belongs to the mod won't be loaded if the mod is not installed.
+- Automatic removal of JContainers' data on per-mod basis. A mod can store its data in own domain. Next time a save file loaded the domain and its data which belongs to the mod won't be loaded if the mod is not installed.
 - Reduces the chances that an author will erroneously mess someone else's data stored in another JContainers' domain.
 
 The Domain is isolated, standalone sandbox, non-shared (the data is stored in a SKSE co-save file), modder's personal storage of JContainers' data. The feature enables automatic removal of the data stored in a domain once a mod linked to the domain gets uninstalled. Every domain is virtual, self-sufficient copy of JContainers. You can't transport your data across domains (unless use file-system to transport the data - `JValue.writeToFile`/`readFromFile`).
