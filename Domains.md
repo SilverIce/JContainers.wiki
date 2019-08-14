@@ -1,5 +1,3 @@
-> This is a WIP page
-
 ### Domains Feature
 
 The Domain is isolated, standalone sandbox, modder's personal storage of JContainers' data. The feature enables automatic removal of the data stored in a domain once a mod linked to the domain gets uninstalled. Every domain is virtual, self-sufficient copy of JContainers. You can't transport your data across domains (unless you share the data with JSON files).
