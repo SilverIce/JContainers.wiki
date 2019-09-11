@@ -21,9 +21,11 @@ Otherwise feel free to visit any page on the right sidebar.
 * [[Home]]
 * [[Papyrus API Overview]]
 * [[Feature Overview]]
+* *v3.3* [[Domains]]
 * [[Lifetime Management]]
 * [[Tips and tricks]]
 * [[Known Pitfalls]]
+* [[Common mistakes]]
 
 **Tutorials**
   * [[Getting Started]]
